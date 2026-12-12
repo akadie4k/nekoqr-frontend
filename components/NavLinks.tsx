@@ -17,7 +17,7 @@ const ITEMS = [
 ];
 
 const PILL =
-  "inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-[0.95rem] font-semibold text-ink-soft no-underline transition-colors hover:bg-surface-2 hover:text-ink aria-[current=page]:bg-orange aria-[current=page]:text-on-orange min-[421px]:px-3.5";
+  "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[0.95rem] font-semibold text-ink-soft no-underline transition-colors hover:bg-surface-2 hover:text-ink aria-[current=page]:bg-orange aria-[current=page]:text-on-orange md:px-3.5";
 
 function Account({ pathname }: { pathname: string | null }) {
   const session = useSession();
@@ -28,7 +28,7 @@ function Account({ pathname }: { pathname: string | null }) {
     return (
       <Link href="/login" aria-current={onAuthPage ? "page" : undefined} className={PILL}>
         <LoginIcon size={16} />
-        <span className="hidden min-[421px]:inline">เข้าสู่ระบบ</span>
+        <span className="hidden md:inline">เข้าสู่ระบบ</span>
       </Link>
     );
   }
@@ -36,7 +36,7 @@ function Account({ pathname }: { pathname: string | null }) {
   return (
     <>
       <span
-        className="hidden max-w-[140px] items-center gap-1.5 truncate px-2 text-[0.92rem] font-semibold text-ink sm:inline-flex"
+        className="hidden max-w-[140px] items-center gap-1.5 truncate px-2 text-[0.92rem] font-semibold text-ink md:inline-flex"
         title={session.username}
       >
         <UserIcon size={14} className="shrink-0 text-orange-text" />
@@ -53,7 +53,7 @@ function Account({ pathname }: { pathname: string | null }) {
         title="ออกจากระบบ"
       >
         <LogoutIcon size={16} />
-        <span className="hidden min-[421px]:inline">ออก</span>
+        <span className="hidden md:inline">ออก</span>
       </button>
     </>
   );
@@ -63,7 +63,7 @@ function Items({ pathname }: { pathname: string | null }) {
   return (
     <nav
       aria-label="เมนูหลัก"
-      className="flex items-center gap-1 rounded-full border border-line bg-surface p-1 shadow-sm"
+      className="flex min-w-0 items-center gap-0.5 rounded-full border border-line bg-surface p-1 shadow-sm md:gap-1"
     >
       {ITEMS.map(({ href, long, short, Icon, match }) => (
         <Link
@@ -73,11 +73,11 @@ function Items({ pathname }: { pathname: string | null }) {
           className={PILL}
         >
           <Icon size={16} />
-          <span className="hidden min-[421px]:inline">{long}</span>
-          <span className="min-[421px]:hidden">{short}</span>
+          <span className="hidden md:inline">{long}</span>
+          <span className="md:hidden">{short}</span>
         </Link>
       ))}
-      <span className="mx-0.5 h-6 w-px bg-line" aria-hidden="true" />
+      <span className="mx-0.5 h-6 w-px shrink-0 bg-line" aria-hidden="true" />
       <Account pathname={pathname} />
     </nav>
   );

@@ -11,10 +11,11 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label="NekoQR หน้าแรก"
-          className="group inline-flex min-h-11 items-center gap-2.5 font-display text-[1.35rem] leading-none font-bold no-underline"
+          className="group inline-flex min-h-11 shrink-0 items-center gap-2.5 font-display text-[1.35rem] leading-none font-bold no-underline"
         >
           <Logo className="w-[42px] transition-transform duration-300 ease-spring group-hover:-rotate-8 group-hover:scale-105" />
-          <span>
+          {/* brand text hides on very narrow phones so the menu still fits */}
+          <span className="max-[379px]:sr-only">
             neko<span className="text-orange-text">qr</span>
           </span>
         </Link>
