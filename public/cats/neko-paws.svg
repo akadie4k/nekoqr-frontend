@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 168" width="200" height="168">
+  <title>NekoQR cat paws</title>
+  <g fill="#f7943b" stroke="#c85f12" stroke-width="2.5">
+    <ellipse cx="62" cy="152" rx="22" ry="14"/>
+    <ellipse cx="138" cy="152" rx="22" ry="14"/>
+  </g>
+  <g stroke="#c85f12" stroke-width="2.5" stroke-linecap="round">
+    <path d="M55 158 V150"/>
+    <path d="M69 158 V150"/>
+    <path d="M131 158 V150"/>
+    <path d="M145 158 V150"/>
+  </g>
+</svg>

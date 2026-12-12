@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160">
+  <title>NekoQR cat</title>
+  <style>
+    :root { --fur:#f7943b; --stripe:#c85f12; --ear:#ffc2cf; --muzzle:#fff1e2; --nose:#f58ba6; --blush:#ff9fb5; --ink:#3a2316; }
+    @media (prefers-color-scheme: dark) { :root { --stripe:#b8550d; --muzzle:#ffe9d4; --ink:#2a160b; } }
+    .ear { transform-box: fill-box; transform-origin: bottom; }
+    .eyes { transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .blink { animation: blink 5s infinite; }
+      .twitch { animation: twitch 7s infinite; }
+      .twitch-fast { animation: twitch 2.6s infinite 0.4s; }
+      .zzz { animation: zzz 2.4s ease-in-out infinite; }
+    }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @keyframes twitch { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(9deg); } 96% { transform: rotate(-4deg); } }
+    @keyframes zzz { 0%, 100% { opacity: 0.35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+    .ear-l { transform: rotate(-8deg); } .ear-r { transform: rotate(8deg); }
+  </style>
+  <!-- ears -->
+  <g class="ear ear-l">
+    <path d="M40 72 L50 14 Q53 8 59 12 L96 44 Z" fill="var(--fur)" stroke="var(--fur)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M52 58 L57 28 L80 47 Z" fill="var(--ear)" stroke="var(--ear)" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g class="ear ear-r">
+    <path d="M160 72 L150 14 Q147 8 141 12 L104 44 Z" fill="var(--fur)" stroke="var(--fur)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M148 58 L143 28 L120 47 Z" fill="var(--ear)" stroke="var(--ear)" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <!-- head -->
+  <ellipse cx="100" cy="96" rx="72" ry="60" fill="var(--fur)"/>
+  <!-- tabby stripes -->
+  <g stroke="var(--stripe)" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M100 40 V58"/>
+    <path d="M84 44 Q86 52 89 58"/>
+    <path d="M116 44 Q114 52 111 58"/>
+    <path d="M30 88 H44"/>
+    <path d="M32 102 H45"/>
+    <path d="M170 88 H156"/>
+    <path d="M168 102 H155"/>
+  </g>
+  <!-- blush -->
+  <ellipse cx="54" cy="112" rx="10" ry="6" fill="var(--blush)" opacity="0.7"/>
+  <ellipse cx="146" cy="112" rx="10" ry="6" fill="var(--blush)" opacity="0.7"/>
+  <!-- muzzle -->
+  <ellipse cx="89" cy="116" rx="15" ry="11" fill="var(--muzzle)"/>
+  <ellipse cx="111" cy="116" rx="15" ry="11" fill="var(--muzzle)"/>
+  <!-- eyes -->
+  <path d="M62 74 L82 80" stroke="var(--stripe)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M138 74 L118 80" stroke="var(--stripe)" stroke-width="4.5" stroke-linecap="round"/>
+  <g class="eyes blink">
+    <ellipse cx="73" cy="92" rx="8" ry="9" fill="var(--ink)"/>
+    <ellipse cx="127" cy="92" rx="8" ry="9" fill="var(--ink)"/>
+    <circle cx="75.5" cy="88.5" r="2.6" fill="#fff"/>
+    <circle cx="129.5" cy="88.5" r="2.6" fill="#fff"/>
+  </g>
+  <path d="M66 104 q-3 6 0 9 q3 -3 0 -9z" fill="#8ECDF5"/>
+  <!-- nose + mouth -->
+  <path d="M93 104 H107 L100 112 Z" fill="var(--nose)" stroke="var(--nose)" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round">
+    <path d="M91 124 Q100 117 109 124"/>
+  </g>
+  <!-- whiskers -->
+  <g stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity="0.45">
+    <path d="M40 112 L14 106"/>
+    <path d="M41 119 L15 122"/>
+    <path d="M160 112 L186 106"/>
+    <path d="M159 119 L185 122"/>
+  </g>
+</svg>
