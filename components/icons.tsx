@@ -15,6 +15,7 @@ import {
   faChevronLeft,
   faChevronRight,
   faCircleExclamation,
+  faCircleInfo,
   faDownload,
   faLink,
   faList,
@@ -84,3 +85,4 @@ export const XBrandIcon = make(faXTwitter, "XBrandIcon");
 export const LoginIcon = make(faRightToBracket, "LoginIcon");
 export const LogoutIcon = make(faRightFromBracket, "LogoutIcon");
 export const UserIcon = make(faUser, "UserIcon");
+export const InfoIcon = make(faCircleInfo, "InfoIcon");

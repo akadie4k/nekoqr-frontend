@@ -15,6 +15,7 @@ import {
   ChevronRight,
   ClickIcon,
   ClockIcon,
+  InfoIcon,
   PlusIcon,
   QrIcon,
   RefreshIcon,
@@ -26,6 +27,12 @@ import { StatusPill } from "./StatusPill";
 import { btn, cardClass, containerClass, cx, dialogClass, qrTileClass, Skeleton } from "./ui";
 
 const PAGE_SIZE = 10;
+
+/**
+ * Testing phase: the backend does not filter links by owner yet, so this page
+ * lists every link in the system. Set to false once per-user links are live.
+ */
+const SHOW_TEST_NOTICE = true;
 
 // one column template shared by the desktop header and rows
 const COLS =
@@ -133,6 +140,20 @@ export function LinksList() {
           </Link>
         </div>
       </div>
+
+      {SHOW_TEST_NOTICE && (
+        <div
+          role="note"
+          className="mb-4 flex items-start gap-3 rounded-3xl border-2 border-dashed border-orange/60 bg-orange-tint px-[18px] py-3.5 text-ink"
+        >
+          <InfoIcon size={18} className="mt-1 shrink-0 text-orange-text" />
+          <p>
+            <span className="font-semibold">อยู่ในช่วงทดสอบระบบ</span> หน้านี้จึงแสดงลิงก์ทั้งหมดในระบบ
+            รวมถึงลิงก์ของผู้ใช้อื่นและลิงก์ที่สร้างโดยไม่ได้เข้าสู่ระบบ
+            เมื่อเปิดใช้งานจริงจะแสดงเฉพาะลิงก์ของบัญชีที่เข้าสู่ระบบอยู่เท่านั้น
+          </p>
+        </div>
+      )}
 
       <div className={cx(cardClass, "p-2")} aria-busy={loading}>
         {loaded?.needLogin ? (
