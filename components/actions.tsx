@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { errorMessage, fetchQr, QR_MAX_SIZE } from "@/lib/api";
+import { useId, useRef, useState } from "react";
+import { errorMessage, fetchQr, QR_MAX_SIZE, QR_MIN_SIZE } from "@/lib/api";
 import { CheckIcon, CopyIcon, DownloadIcon, FacebookIcon, LineIcon, ShareIcon, XBrandIcon } from "./icons";
-import { btn } from "./ui";
+import { btn, cx } from "./ui";
 
 async function writeClipboard(text: string): Promise<boolean> {
   try {
@@ -75,19 +75,43 @@ export function CopyButton({ text, variant = "ghost", label = "คัดลอ�
   );
 }
 
-/** Downloads the backend-generated PNG (largest size the API allows). */
+/** Preset QR sizes in pixels; "custom" lets the user type any value the backend accepts. */
+const QR_SIZE_PRESETS = [
+  { value: "300", label: "300 px (แชร์ในแชต)" },
+  { value: "500", label: "500 px (เว็บ / สไลด์)" },
+  { value: "1000", label: "1000 px (พิมพ์)" },
+  { value: "custom", label: "กำหนดเอง" },
+];
+
+/** Picks a size, then downloads the backend-generated PNG (GET /api/v1/links/{code}/qr?size=). */
 export function DownloadQrButton({ shortCode, filename }: { shortCode: string; filename: string }) {
+  const ids = useId();
+  const [preset, setPreset] = useState("1000");
+  const [custom, setCustom] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  /** Same limits as the backend (MIN_QR_SIZE / MAX_QR_SIZE); null = invalid. */
+  function chosenSize(): number | null {
+    const raw = preset === "custom" ? custom.trim() : preset;
+    if (!/^\d+$/.test(raw)) return null;
+    const n = Number(raw);
+    return n >= QR_MIN_SIZE && n <= QR_MAX_SIZE ? n : null;
+  }
+
   async function onDownload() {
+    const size = chosenSize();
+    if (size === null) {
+      setError(`กรุณาระบุขนาดเป็นตัวเลข ${QR_MIN_SIZE}–${QR_MAX_SIZE} px`);
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
-      const blob = await fetchQr(shortCode, QR_MAX_SIZE);
+      const blob = await fetchQr(shortCode, size);
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `${filename}.png`;
+      a.download = `${filename}-${size}px.png`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -99,14 +123,62 @@ export function DownloadQrButton({ shortCode, filename }: { shortCode: string; f
     }
   }
 
+  const errId = `${ids}-err`;
+  const fieldClass =
+    "min-h-11 rounded-2xl border-2 border-line bg-surface-2 px-3 text-[0.95rem] text-ink focus:border-orange focus:outline-none aria-invalid:border-danger";
+
   return (
-    <div className="grid justify-items-center gap-1.5">
-      <button type="button" className={btn("ghost")} onClick={onDownload} disabled={busy}>
+    <div className="grid w-full max-w-[280px] justify-items-center gap-2">
+      <div className="flex w-full flex-wrap items-center justify-center gap-2">
+        <label className="sr-only" htmlFor={`${ids}-size`}>
+          ขนาด QR code
+        </label>
+        <select
+          id={`${ids}-size`}
+          className={cx(fieldClass, "min-w-0 flex-1 cursor-pointer")}
+          value={preset}
+          onChange={(e) => {
+            setPreset(e.target.value);
+            setError(null);
+          }}
+        >
+          {QR_SIZE_PRESETS.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+        {preset === "custom" && (
+          <>
+            <label className="sr-only" htmlFor={`${ids}-custom`}>
+              ขนาดที่กำหนดเอง (พิกเซล)
+            </label>
+            <input
+              id={`${ids}-custom`}
+              className={cx(fieldClass, "w-[110px] font-mono")}
+              type="number"
+              inputMode="numeric"
+              min={QR_MIN_SIZE}
+              max={QR_MAX_SIZE}
+              step={10}
+              placeholder={`${QR_MIN_SIZE}–${QR_MAX_SIZE}`}
+              value={custom}
+              onChange={(e) => {
+                setCustom(e.target.value);
+                setError(null);
+              }}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? errId : undefined}
+            />
+          </>
+        )}
+      </div>
+      <button type="button" className={btn("ghost", { className: "w-full" })} onClick={onDownload} disabled={busy}>
         <DownloadIcon size={18} />
         <span>{busy ? "กำลังเตรียม…" : "โหลด QR (PNG)"}</span>
       </button>
       {error && (
-        <p role="alert" className="max-w-[260px] text-center text-sm text-danger">
+        <p id={errId} role="alert" className="text-center text-sm text-danger">
           {error}
         </p>
       )}
