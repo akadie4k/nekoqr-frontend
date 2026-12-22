@@ -9,7 +9,7 @@ import { CopyButton, DownloadQrButton, ShareButtons } from "./actions";
 import { CatFace } from "./Cat";
 import { DeactivateButton } from "./DeactivateButton";
 import { ClickIcon, ClockIcon, ExternalIcon, RefreshIcon, SparkleIcon } from "./icons";
-import { QrCode } from "./QrCode";
+import { QrCode, QrUnavailable } from "./QrCode";
 import { StatusPill } from "./StatusPill";
 import { btn, cardClass, cx, qrTileClass, shortBoxClass, shortUrlClass, Skeleton } from "./ui";
 
@@ -107,11 +107,17 @@ export function LinkDetail({ shortCode }: { shortCode: string }) {
   return (
     <div className="mt-2 grid gap-5 lg:grid-cols-[320px_1fr] lg:items-start">
       <section className={cx(cardClass, "grid justify-items-center gap-3.5 p-[22px]")} aria-label="QR code">
-        <div className={cx(qrTileClass, "max-w-[276px]")}>
-          <QrCode shortCode={link.shortCode} className="h-auto w-full rounded-lg" />
-        </div>
-        <p className="text-center text-sm text-muted">สแกนแล้วพาไปที่ลิงก์ต้นทางทันที</p>
-        <DownloadQrButton shortCode={link.shortCode} filename={`nekoqr-${link.shortCode}`} />
+        {status === "active" ? (
+          <>
+            <div className={cx(qrTileClass, "max-w-[276px]")}>
+              <QrCode shortCode={link.shortCode} className="h-auto w-full rounded-lg" />
+            </div>
+            <p className="text-center text-sm text-muted">สแกนแล้วพาไปที่ลิงก์ต้นทางทันที</p>
+            <DownloadQrButton shortCode={link.shortCode} filename={`nekoqr-${link.shortCode}`} />
+          </>
+        ) : (
+          <QrUnavailable status={status} expiresAt={link.expiresAt} />
+        )}
       </section>
 
       <section className={cx(cardClass, "p-[22px] transition-opacity sm:p-7", refreshing && "opacity-60")}>

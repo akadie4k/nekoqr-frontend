@@ -9,8 +9,9 @@
  */
 import { useEffect, useState } from "react";
 import { ApiError, errorMessage, fetchQr } from "@/lib/api";
+import { formatDateTime } from "@/lib/format";
 import { CatFace } from "./Cat";
-import { RefreshIcon } from "./icons";
+import { BanIcon, ClockIcon, RefreshIcon } from "./icons";
 import { btn, cx, Skeleton } from "./ui";
 
 interface QrCodeProps {
@@ -86,6 +87,61 @@ export function QrCode({ shortCode, size = 600, label, className }: QrCodeProps)
           ลองอีกครั้ง
         </button>
       )}
+    </div>
+  );
+}
+
+/**
+ * Shown in place of the QR when the link can't be used any more, so we don't
+ * even request the image (the backend would answer 410 Gone).
+ */
+export function QrUnavailable({
+  status,
+  expiresAt,
+  className,
+}: {
+  status: "disabled" | "expired";
+  expiresAt?: string | null;
+  className?: string;
+}) {
+  const disabled = status === "disabled";
+  const Icon = disabled ? BanIcon : ClockIcon;
+  return (
+    <div
+      role="status"
+      className={cx(
+        "grid w-full justify-items-center gap-1 rounded-[22px] px-5 pt-7 pb-6 text-center",
+        // soft solid surface + hairline inner ring instead of a dashed frame
+        disabled
+          ? "bg-danger-soft/70 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--c-danger)_10%,transparent)]"
+          : "bg-muted-soft/60 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--c-ink)_7%,transparent)]",
+        className,
+      )}
+    >
+      {/* icon badge: white circle with a faint halo */}
+      <span
+        aria-hidden="true"
+        className={cx(
+          "mb-2.5 grid size-14 place-items-center rounded-full bg-surface",
+          disabled
+            ? "text-danger shadow-[0_0_0_6px_color-mix(in_srgb,var(--c-danger)_7%,transparent)]"
+            : "text-muted shadow-[0_0_0_6px_color-mix(in_srgb,var(--c-ink)_5%,transparent)]",
+        )}
+      >
+        <Icon size={24} />
+      </span>
+      <p className="font-semibold tracking-[0.01em] text-ink">
+        {disabled ? "ลิงก์นี้ถูกปิดใช้งานแล้ว" : "ลิงก์นี้หมดอายุแล้ว"}
+      </p>
+      <p className="text-sm leading-relaxed text-ink-soft">
+        {!disabled && expiresAt && (
+          <>
+            หมดอายุเมื่อ {formatDateTime(expiresAt)}
+            <br />
+          </>
+        )}
+        QR code จึงไม่สามารถใช้งานได้
+      </p>
     </div>
   );
 }

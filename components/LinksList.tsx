@@ -22,7 +22,7 @@ import {
   SparkleIcon,
   XIcon,
 } from "./icons";
-import { QrCode } from "./QrCode";
+import { QrCode, QrUnavailable } from "./QrCode";
 import { StatusPill } from "./StatusPill";
 import { btn, cardClass, containerClass, cx, dialogClass, qrTileClass, Skeleton } from "./ui";
 
@@ -115,6 +115,8 @@ export function LinksList() {
   }
 
   const totalPages = Math.max(1, data?.totalPages ?? 1);
+  // status of the link shown in the QR dialog (same "now" as the list rows)
+  const qrStatus = qrLink && loaded ? linkStatus(qrLink, loaded.at) : "active";
 
   return (
     <div className={containerClass}>
@@ -281,14 +283,25 @@ export function LinksList() {
                 <XIcon size={16} />
               </button>
             </div>
-            <div className={cx(qrTileClass, "max-w-[260px]")}>
-              <QrCode shortCode={qrLink.shortCode} className="h-auto w-full rounded-lg" />
-            </div>
-            <div className="flex flex-wrap justify-center gap-2.5">
-              <CopyButton text={qrLink.shortUrl} label="คัดลอกลิงก์" />
-              <DownloadQrButton shortCode={qrLink.shortCode} filename={`nekoqr-${qrLink.shortCode}`} />
-            </div>
-            <ShareButtons url={qrLink.shortUrl} />
+            {qrStatus === "active" ? (
+              <>
+                <div className={cx(qrTileClass, "max-w-[260px]")}>
+                  <QrCode shortCode={qrLink.shortCode} className="h-auto w-full rounded-lg" />
+                </div>
+                <div className="flex flex-wrap justify-center gap-2.5">
+                  <CopyButton text={qrLink.shortUrl} label="คัดลอกลิงก์" />
+                  <DownloadQrButton shortCode={qrLink.shortCode} filename={`nekoqr-${qrLink.shortCode}`} />
+                </div>
+                <ShareButtons url={qrLink.shortUrl} />
+              </>
+            ) : (
+              <>
+                <QrUnavailable status={qrStatus} expiresAt={qrLink.expiresAt} />
+                <button type="button" className={btn("ghost", { className: "w-full" })} onClick={() => dialogRef.current?.close()}>
+                  ปิด
+                </button>
+              </>
+            )}
           </div>
         )}
       </dialog>
