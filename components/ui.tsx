@@ -106,8 +106,24 @@ export function Skeleton({ className }: { className?: string }) {
 export const dialogClass =
   "m-auto rounded-4xl border-2 border-line bg-surface p-0 text-ink shadow-2xl open:animate-pop-in backdrop:bg-[rgb(42_22_11/0.45)] backdrop:backdrop-blur-[3px]";
 
-/** QR code tile (white so codes always scan, even in dark mode). */
-export const qrTileClass = "w-full rounded-3xl border-2 border-dashed border-line-strong bg-white p-3";
+const QR_CORNERS = [
+  "top-0 left-0 rounded-tl-2xl border-t-[3px] border-l-[3px]",
+  "top-0 right-0 rounded-tr-2xl border-t-[3px] border-r-[3px]",
+  "bottom-0 left-0 rounded-bl-2xl border-b-[3px] border-l-[3px]",
+  "bottom-0 right-0 rounded-br-2xl border-b-[3px] border-r-[3px]",
+];
+
+/** QR code tile: scanner-style corners around a white card (white so codes always scan, even in dark mode). */
+export function QrTile({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cx("relative w-full p-3", className)}>
+      {QR_CORNERS.map((corner) => (
+        <span key={corner} aria-hidden="true" className={cx("pointer-events-none absolute size-7 border-orange", corner)} />
+      ))}
+      <div className="rounded-xl bg-white p-3">{children}</div>
+    </div>
+  );
+}
 
 /** The orange box that holds the short URL + copy button. */
 export const shortBoxClass =

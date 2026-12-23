@@ -24,7 +24,7 @@ import {
 } from "./icons";
 import { QrCode, QrUnavailable } from "./QrCode";
 import { StatusPill } from "./StatusPill";
-import { btn, cardClass, containerClass, cx, dialogClass, qrTileClass, Skeleton } from "./ui";
+import { btn, cardClass, containerClass, cx, dialogClass, Skeleton, QrTile } from "./ui";
 
 const PAGE_SIZE = 10;
 
@@ -285,9 +285,9 @@ export function LinksList() {
             </div>
             {qrStatus === "active" ? (
               <>
-                <div className={cx(qrTileClass, "max-w-[260px]")}>
+                <QrTile className="max-w-[260px]">
                   <QrCode shortCode={qrLink.shortCode} className="h-auto w-full rounded-lg" />
-                </div>
+                </QrTile>
                 <div className="flex flex-wrap justify-center gap-2.5">
                   <CopyButton text={qrLink.shortUrl} label="คัดลอกลิงก์" />
                   <DownloadQrButton shortCode={qrLink.shortCode} filename={`nekoqr-${qrLink.shortCode}`} />

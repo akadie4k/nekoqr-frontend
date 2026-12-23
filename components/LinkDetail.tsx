@@ -11,7 +11,7 @@ import { DeactivateButton } from "./DeactivateButton";
 import { ClickIcon, ClockIcon, ExternalIcon, RefreshIcon, SparkleIcon } from "./icons";
 import { QrCode, QrUnavailable } from "./QrCode";
 import { StatusPill } from "./StatusPill";
-import { btn, cardClass, cx, qrTileClass, shortBoxClass, shortUrlClass, Skeleton } from "./ui";
+import { btn, cardClass, cx, shortBoxClass, shortUrlClass, Skeleton, QrTile } from "./ui";
 
 type State =
   | { key: string; at: number; link: LinkResponse }
@@ -109,9 +109,9 @@ export function LinkDetail({ shortCode }: { shortCode: string }) {
       <section className={cx(cardClass, "grid justify-items-center gap-3.5 p-[22px]")} aria-label="QR code">
         {status === "active" ? (
           <>
-            <div className={cx(qrTileClass, "max-w-[276px]")}>
+            <QrTile className="max-w-[276px]">
               <QrCode shortCode={link.shortCode} className="h-auto w-full rounded-lg" />
-            </div>
+            </QrTile>
             <p className="text-center text-sm text-muted">สแกนแล้วพาไปที่ลิงก์ต้นทางทันที</p>
             <DownloadQrButton shortCode={link.shortCode} filename={`nekoqr-${link.shortCode}`} />
           </>

@@ -25,7 +25,7 @@ import {
   SparkleIcon,
 } from "./icons";
 import { QrCode } from "./QrCode";
-import { btn, cardClass, cx, inputClass, qrTileClass, shortBoxClass, shortUrlClass } from "./ui";
+import { btn, cardClass, cx, inputClass, shortBoxClass, shortUrlClass, QrTile } from "./ui";
 
 type Expiry = "never" | "1d" | "7d" | "30d" | "custom";
 
@@ -256,9 +256,9 @@ export function ShortenPanel() {
             </div>
 
             <div className="grid justify-items-center gap-3">
-              <div className={cx(qrTileClass, "max-w-[240px]")}>
+              <QrTile className="max-w-[240px]">
                 <QrCode shortCode={result.shortCode} className="h-auto w-full rounded-lg" />
-              </div>
+              </QrTile>
               <DownloadQrButton shortCode={result.shortCode} filename={`nekoqr-${result.shortCode}`} />
             </div>
           </div>
