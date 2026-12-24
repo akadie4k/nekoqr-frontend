@@ -66,14 +66,14 @@ export function DeactivateButton({ shortCode, shortUrl, variant = "full", onDone
       >
         <div className="grid justify-items-center gap-3 p-6 text-center">
           <CatFace mood="sad" className="w-24" />
-          <h2 id={`deact-${shortCode}`} className="text-xl font-bold">
+          <h2 id={`deact-${shortCode}`} className="text-xl leading-normal font-semibold">
             ปิดใช้งานลิงก์นี้?
           </h2>
           <p className="text-ink-soft">
             <span className="font-mono font-semibold text-ink">{prettyUrl(shortUrl)}</span> จะพาไปลิงก์ต้นทางไม่ได้อีก
           </p>
           {error && (
-            <p role="alert" className="w-full rounded-2xl bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
+            <p role="alert" className="w-full rounded-[14px] bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
               {error}
             </p>
           )}

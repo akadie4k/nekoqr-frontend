@@ -121,7 +121,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
     const errId = `${ids}-${name}-err`;
     return (
       <div className="grid gap-2">
-        <label className="text-[0.95rem] font-semibold" htmlFor={`${ids}-${name}`}>
+        <label className="font-medium" htmlFor={`${ids}-${name}`}>
           {label}
         </label>
         <input
@@ -145,11 +145,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
   };
 
   return (
-    <div className="mx-auto mt-10 w-[min(100%-32px,440px)]">
-      <div className={cx(cardClass, "px-6 pt-8 pb-7 sm:px-8")}>
+    <div className="relative mx-auto mt-[150px] w-[min(100%-32px,440px)]">
+      <div className="pointer-events-none absolute bottom-[calc(100%-18px)] left-1/2 z-20 w-[150px] -translate-x-1/2">
+        <CatFace mood={serverError ? "sad" : busy ? "curious" : "idle"} paws />
+      </div>
+      <div className={cx(cardClass, "px-6 pt-10 pb-8 sm:px-10")}>
         <div className="grid justify-items-center gap-1 text-center">
-          <CatFace mood={serverError ? "sad" : busy ? "curious" : "idle"} className="mb-2 w-24" />
-          <h1 className="text-[1.6rem] font-bold">{isRegister ? "สมัครสมาชิก" : "เข้าสู่ระบบ"}</h1>
+          <h1 className="text-[1.75rem] leading-normal font-semibold">{isRegister ? "สมัครสมาชิก" : "เข้าสู่ระบบ"}</h1>
           <p className="text-ink-soft">
             {isRegister ? "สร้างบัญชีเพื่อเก็บลิงก์และดูยอดคลิกย้อนหลัง" : "ยินดีต้อนรับกลับมา น้องส้มรออยู่"}
           </p>
@@ -165,7 +167,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             field("confirm", "ยืนยันรหัสผ่าน", confirm, setConfirm, { type: "password", autoComplete: "new-password" })}
 
           {notice && (
-            <div role="status" className="rounded-2xl bg-success-soft px-4 py-3 font-medium text-success">
+            <div role="status" className="rounded-[14px] bg-success-soft px-4 py-3 font-medium text-success">
               {notice}{" "}
               <Link href="/login" className="font-semibold underline">
                 ไปหน้าเข้าสู่ระบบ
@@ -173,7 +175,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             </div>
           )}
           {serverError && (
-            <div role="alert" className="flex items-start gap-2.5 rounded-2xl bg-danger-soft px-4 py-3.5 font-medium text-danger">
+            <div role="alert" className="flex items-start gap-2.5 rounded-[14px] bg-danger-soft px-4 py-3.5 font-medium text-danger">
               <AlertIcon size={16} className="mt-1 shrink-0" />
               <span>{serverError}</span>
             </div>
