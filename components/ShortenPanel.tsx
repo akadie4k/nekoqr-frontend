@@ -14,17 +14,11 @@ import {
   toLocalDateTime,
 } from "@/lib/format";
 import { useSession } from "@/lib/auth";
-import { CopyButton, DownloadQrButton, ShareButtons } from "./actions";
+import { CopyButton, ShareButtons } from "./actions";
 import { CAT_MOODS, CatFace, catSrc, type CatMood } from "./Cat";
-import {
-  AlertIcon,
-  ChartIcon,
-  ChevronDown,
-  ExternalIcon,
-  PlusIcon,
-} from "./icons";
-import { QrCode } from "./QrCode";
-import { btn, cardClass, cx, inputClass, shortBoxClass, shortUrlClass, QrTile } from "./ui";
+import { AlertIcon, ChevronDown } from "./icons";
+import { QrCard } from "./QrCard";
+import { btn, cardClass, cx, InfoRow, inputClass } from "./ui";
 
 type Expiry = "never" | "1d" | "7d" | "30d" | "custom";
 
@@ -178,9 +172,16 @@ export function ShortenPanel({ intro }: { intro: ReactNode }) {
   return (
     <>
       {!result && intro}
-      <div className="relative mt-[132px] md:mt-[84px]">
+      <div className={cx("relative", result ? "mt-[100px]" : "mt-[132px] md:mt-[84px]")}>
         {!result && <ResultPreview />}
-        <div className="pointer-events-none absolute right-6 bottom-[calc(100%-22px)] z-20 w-[clamp(132px,15vw,188px)] md:right-[196px]">
+        <div
+          className={cx(
+            "pointer-events-none absolute z-20",
+            result
+              ? "bottom-[calc(100%-18px)] left-5 w-[132px] sm:left-10 sm:w-[150px]"
+              : "right-6 bottom-[calc(100%-22px)] w-[clamp(132px,15vw,188px)] md:right-[196px]",
+          )}
+        >
           <CatFace
             mood={mood}
             paws
@@ -189,45 +190,53 @@ export function ShortenPanel({ intro }: { intro: ReactNode }) {
         </div>
 
         {result ? (
-          <div className={cx(cardClass, "z-10 px-[18px] pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-7")}>
-          <div className="grid animate-pop-in gap-6 md:grid-cols-[1fr_230px] md:items-start">
-            <div className="min-w-0">
-              <h2
-                ref={resultHeadingRef}
-                tabIndex={-1}
-                className="text-2xl font-bold focus:outline-none"
-              >
+          <div
+            className={cx(
+              cardClass,
+              "z-10 flex animate-pop-in flex-col gap-x-16 gap-y-10 p-6 sm:p-10 min-[860px]:flex-row min-[860px]:items-start xl:p-12",
+            )}
+          >
+            <div className="min-w-0 flex-1">
+              <h1 ref={resultHeadingRef} tabIndex={-1} className="text-[1.6rem] leading-normal font-semibold focus:outline-none">
                 สร้างลิงก์สั้นเรียบร้อยแล้ว
-              </h2>
-              <p className="mt-1 text-ink-soft">คัดลอกลิงก์หรือสแกน QR code เพื่อใช้งานได้ทันที</p>
+              </h1>
+              <a
+                className="mt-3 block font-mono text-[clamp(1.6rem,3.6vw,2.75rem)] leading-tight font-medium tracking-[-0.03em] break-all text-orange-text no-underline hover:underline hover:underline-offset-4"
+                href={result.shortUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {prettyUrl(result.shortUrl)}
+              </a>
 
-              <div className={cx(shortBoxClass, "mt-4")}>
-                <a
-                  className={shortUrlClass}
-                  href={result.shortUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {prettyUrl(result.shortUrl)}
-                </a>
+              <div className="mt-6 flex flex-wrap gap-2.5">
                 <CopyButton text={result.shortUrl} variant="primary" label="คัดลอกลิงก์" />
+                {session && (
+                  <Link className={btn("ghost")} href={`/links/${encodeURIComponent(result.shortCode)}`}>
+                    ดูรายละเอียด
+                  </Link>
+                )}
+                <button type="button" className={btn("ghost")} onClick={reset}>
+                  ย่อลิงก์ใหม่
+                </button>
               </div>
 
-              <dl className="mt-4 grid gap-2.5">
-                <div className="grid gap-0.5 min-[520px]:grid-cols-[110px_1fr] min-[520px]:gap-3">
-                  <dt className="text-sm text-muted">ลิงก์ต้นทาง</dt>
-                  <dd className="line-clamp-2 min-w-0 break-all" title={result.originalUrl}>
+              <dl className="mt-9 border-t border-line">
+                <InfoRow label="ลิงก์ต้นทาง">
+                  <span className="line-clamp-2 break-all" title={result.originalUrl}>
                     {result.originalUrl}
-                  </dd>
-                </div>
-                <div className="grid gap-0.5 min-[520px]:grid-cols-[110px_1fr] min-[520px]:gap-3">
-                  <dt className="text-sm text-muted">หมดอายุ</dt>
-                  <dd>{result.expiresAt ? formatDateTime(result.expiresAt) : "ไม่มีวันหมดอายุ"}</dd>
-                </div>
+                  </span>
+                </InfoRow>
+                <InfoRow label="หมดอายุ">
+                  {result.expiresAt ? formatDateTime(result.expiresAt) : "ไม่มีวันหมดอายุ"}
+                </InfoRow>
+                <InfoRow label="แชร์ไปที่" center>
+                  <ShareButtons url={result.shortUrl} />
+                </InfoRow>
               </dl>
 
               {!session && (
-                <p className="mt-4 rounded-2xl bg-surface-2 px-4 py-3 text-sm text-ink-soft">
+                <p className="mt-4 max-w-[520px] text-sm text-ink-soft">
                   ลิงก์นี้สร้างแบบไม่ได้เข้าสู่ระบบ จึงดูสถิติหรือปิดใช้งานภายหลังไม่ได้{" "}
                   <Link href="/login" className="font-semibold text-orange-text">
                     เข้าสู่ระบบ
@@ -235,36 +244,15 @@ export function ShortenPanel({ intro }: { intro: ReactNode }) {
                   ก่อนสร้างลิงก์ครั้งถัดไปเพื่อเก็บไว้ใน &quot;ลิงก์ของฉัน&quot;
                 </p>
               )}
-
-              <div className="mt-5">
-                <ShareButtons url={result.shortUrl} />
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <a className={btn("ghost")} href={result.shortUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalIcon size={16} />
-                  เปิดลิงก์
-                </a>
-                {session && (
-                  <Link className={btn("ghost")} href={`/links/${encodeURIComponent(result.shortCode)}`}>
-                    <ChartIcon size={16} />
-                    ดูสถิติ
-                  </Link>
-                )}
-                <button type="button" className={btn("quiet")} onClick={reset}>
-                  <PlusIcon size={16} />
-                  ย่อลิงก์ใหม่
-                </button>
-              </div>
             </div>
 
-            <div className="grid justify-items-center gap-3">
-              <QrTile className="max-w-[240px]">
-                <QrCode shortCode={result.shortCode} className="h-auto w-full rounded-lg" />
-              </QrTile>
-              <DownloadQrButton shortCode={result.shortCode} filename={`nekoqr-${result.shortCode}`} />
-            </div>
-          </div>
+            {/* overlaps the top edge of the panel on wide screens */}
+            <QrCard
+              shortCode={result.shortCode}
+              status="active"
+              expiresAt={result.expiresAt}
+              className="mx-auto shrink-0 min-[860px]:-mt-[118px] min-[860px]:w-[300px]"
+            />
           </div>
         ) : (
           <form onSubmit={onSubmit} noValidate>

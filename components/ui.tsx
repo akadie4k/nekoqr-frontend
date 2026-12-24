@@ -118,7 +118,22 @@ export function QrTile({ children, className }: { children: ReactNode; className
       {QR_CORNERS.map((corner) => (
         <span key={corner} aria-hidden="true" className={cx("pointer-events-none absolute size-7 border-orange", corner)} />
       ))}
-      <div className="rounded-xl bg-white p-3">{children}</div>
+      <div className="rounded-xl bg-white p-3.5">{children}</div>
+    </div>
+  );
+}
+
+/** One "label: value" line inside a <dl>, separated by hairlines. */
+export function InfoRow({ label, children, center }: { label: string; children: ReactNode; center?: boolean }) {
+  return (
+    <div
+      className={cx(
+        "flex flex-wrap gap-x-6 gap-y-1 border-b border-line py-3.5 last:border-b-0",
+        center && "items-center gap-y-2",
+      )}
+    >
+      <dt className="w-24 shrink-0 text-ink-soft">{label}</dt>
+      <dd className="m-0 min-w-0 flex-[1_1_220px]">{children}</dd>
     </div>
   );
 }
