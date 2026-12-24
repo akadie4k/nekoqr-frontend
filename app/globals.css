@@ -2,6 +2,8 @@
 
 /*
  * Tailwind v4 is configured in CSS, so this file holds only design tokens.
+ * Flat look: no shadows or gradients, depth comes from three tones
+ * (bg < surface < raised) and overlapping elements.
  * All styling lives as Tailwind classes in the components
  * (shared recipes: components/ui.tsx).
  */
@@ -9,12 +11,14 @@
 :root {
   --c-bg: #fff6ea;
   --c-surface: #ffffff;
+  --c-raised: #fff1df; /* one tone above --c-surface: secondary buttons, QR card */
   --c-surface-2: #fff9f2;
   --c-ink: #3a2316;
   --c-ink-soft: #6b4632;
   --c-muted: #6f5a4c;
   --c-muted-soft: #f1e8df;
-  --c-line: #f2d6b8;
+  --c-line: #f2dcc4;
+  --c-card-line: #f2dcc4; /* white cards need an edge on cream; dark ones don't */
   --c-line-strong: #e4b487;
   --c-orange: #f7943b;
   --c-orange-strong: #f08328;
@@ -27,6 +31,8 @@
   --c-success-soft: #dcf3e6;
   --c-danger: #b42318;
   --c-danger-soft: #fde5e1;
+  --c-danger-fill: #b42318;
+  --c-on-danger: #ffffff;
   --c-focus: #2563eb;
   --c-cat-stripe: #c85f12;
   --c-cat-muzzle: #fff1e2;
@@ -37,12 +43,14 @@
   :root {
     --c-bg: #1c130d;
     --c-surface: #2a1d14;
+    --c-raised: #38271b;
     --c-surface-2: #31231a;
     --c-ink: #fcebdc;
     --c-ink-soft: #dcbca3;
     --c-muted: #cdb6a5;
     --c-muted-soft: #3a2b21;
-    --c-line: #48321f;
+    --c-line: #543b27;
+    --c-card-line: transparent;
     --c-line-strong: #6b4a30;
     --c-orange: #fb9d4f;
     --c-orange-strong: #fdae6b;
@@ -55,6 +63,8 @@
     --c-success-soft: #173a29;
     --c-danger: #ffaca0;
     --c-danger-soft: #4a1f1a;
+    --c-danger-fill: #6b2a22;
+    --c-on-danger: #ffd9d3;
     --c-focus: #93c5fd;
     --c-cat-stripe: #b8550d;
     --c-cat-muzzle: #ffe9d4;
@@ -66,11 +76,13 @@
   --color-bg: var(--c-bg);
   --color-surface: var(--c-surface);
   --color-surface-2: var(--c-surface-2);
+  --color-raised: var(--c-raised);
   --color-ink: var(--c-ink);
   --color-ink-soft: var(--c-ink-soft);
   --color-muted: var(--c-muted);
   --color-muted-soft: var(--c-muted-soft);
   --color-line: var(--c-line);
+  --color-card-line: var(--c-card-line);
   --color-line-strong: var(--c-line-strong);
   --color-orange: var(--c-orange);
   --color-orange-strong: var(--c-orange-strong);
@@ -83,17 +95,14 @@
   --color-success-soft: var(--c-success-soft);
   --color-danger: var(--c-danger);
   --color-danger-soft: var(--c-danger-soft);
+  --color-danger-fill: var(--c-danger-fill);
+  --color-on-danger: var(--c-on-danger);
   --color-focus: var(--c-focus);
   --color-on-orange: #2a160b;
 
   --font-display: var(--font-mali), var(--font-plex), sans-serif;
   --font-sans: var(--font-plex), "Noto Sans Thai", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-
-  --shadow-soft: 0 1px 2px rgb(58 35 22 / 0.05), 0 16px 40px -18px rgb(168 74 12 / 0.35);
-  --shadow-press: 0 4px 0 var(--c-orange-deep);
-  --shadow-press-hover: 0 5px 0 var(--c-orange-deep);
-  --shadow-press-active: 0 1px 0 var(--c-orange-deep);
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 

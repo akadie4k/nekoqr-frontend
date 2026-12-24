@@ -42,7 +42,7 @@ export function DeactivateButton({ shortCode, shortUrl, variant = "full", onDone
       {variant === "icon" ? (
         <button
           type="button"
-          className={btn("danger", { size: "icon" })}
+          className={btn("quiet", { size: "icon", className: "hover:not-disabled:text-danger" })}
           onClick={open}
           aria-label={`ปิดใช้งาน ${prettyUrl(shortUrl)}`}
           title="ปิดใช้งาน"
@@ -89,7 +89,7 @@ export function DeactivateButton({ shortCode, shortUrl, variant = "full", onDone
             </button>
             <button
               type="button"
-              className={btn("solid-danger")}
+              className={btn("danger")}
               onClick={confirm}
               disabled={busy}
             >

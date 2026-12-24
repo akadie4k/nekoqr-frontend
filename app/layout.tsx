@@ -44,11 +44,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body
         className={[
           "flex min-h-dvh flex-col bg-bg font-sans leading-relaxed text-ink antialiased",
-          "bg-[radial-gradient(1200px_500px_at_85%_-10%,var(--c-orange-tint),transparent_60%),radial-gradient(900px_420px_at_-10%_10%,var(--c-pink-soft),transparent_55%)] bg-no-repeat",
           // headings use the display font
           "[&_h1]:font-display [&_h1]:text-balance [&_h2]:font-display [&_h2]:text-balance [&_h3]:font-display",
           // one consistent keyboard focus ring for links, buttons and inputs
-          "[&_:focus-visible]:rounded-[10px] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-focus",
+          "[&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-focus",
         ].join(" ")}
       >
         <a

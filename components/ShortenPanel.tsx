@@ -275,7 +275,7 @@ export function ShortenPanel() {
                   <input
                     ref={urlRef}
                     id={`${ids}-url`}
-                    className={inputClass({ large: true, withIcon: true })}
+                    className={inputClass({ large: true, className: "pl-12" })}
                     type="url"
                     inputMode="url"
                     autoComplete="url"

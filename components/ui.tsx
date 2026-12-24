@@ -10,7 +10,7 @@ export function cx(...parts: Array<string | false | null | undefined>): string {
 
 /* ---------- button ---------- */
 
-export type ButtonVariant = "primary" | "ghost" | "quiet" | "danger" | "solid-danger";
+export type ButtonVariant = "primary" | "ghost" | "quiet" | "danger";
 
 interface BtnOptions {
   size?: "md" | "lg" | "icon";
@@ -20,27 +20,25 @@ interface BtnOptions {
 }
 
 const BTN_BASE =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 font-semibold leading-tight no-underline select-none cursor-pointer transition duration-150 ease-out focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[14px] border font-semibold leading-tight no-underline select-none cursor-pointer transition-colors duration-150 ease-out focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60";
 
 const BTN_VARIANT: Record<ButtonVariant, string> = {
-  primary:
-    "border-transparent bg-orange text-on-orange shadow-press hover:not-disabled:-translate-y-px hover:not-disabled:bg-orange-strong hover:not-disabled:shadow-press-hover active:not-disabled:translate-y-[3px] active:not-disabled:shadow-press-active",
-  ghost:
-    "border-line bg-surface text-ink hover:not-disabled:border-line-strong hover:not-disabled:bg-surface-2 active:not-disabled:scale-[0.97]",
-  quiet: "border-transparent bg-transparent text-ink-soft hover:not-disabled:bg-surface-2 hover:not-disabled:text-ink",
-  danger: "border-danger/40 bg-surface text-danger hover:not-disabled:bg-danger-soft",
-  "solid-danger": "border-danger bg-danger text-white hover:not-disabled:opacity-90 dark:text-on-orange",
+  primary: "border-transparent bg-orange text-on-orange hover:not-disabled:bg-orange-strong",
+  ghost: "border-line bg-raised font-medium text-ink hover:not-disabled:border-line-strong",
+  quiet: "border-transparent bg-transparent text-ink-soft hover:not-disabled:bg-raised hover:not-disabled:text-ink",
+  danger: "border-transparent bg-danger-fill text-on-danger hover:not-disabled:opacity-90",
 };
 
 const BTN_SIZE = {
-  md: "min-h-[46px] px-5 text-[0.98rem]",
-  lg: "min-h-14 px-6 text-[1.05rem]",
+  md: "min-h-12 px-5 text-[0.95rem]",
+  lg: "min-h-16 px-9 text-lg",
   icon: "size-11 shrink-0 p-0",
 };
 
 const BTN_DONE: Partial<Record<ButtonVariant, string>> = {
-  primary: "bg-success-soft! text-success! shadow-[0_4px_0_var(--c-success)]!",
+  primary: "bg-success-soft! text-success!",
   ghost: "border-success! text-success!",
+  quiet: "text-success!",
 };
 
 export function btn(variant: ButtonVariant = "ghost", { size = "md", done, className }: BtnOptions = {}) {
@@ -57,7 +55,7 @@ export function Button({ variant = "ghost", size, done, className, type = "butto
 
 /* ---------- surfaces ---------- */
 
-export const cardClass = "relative rounded-4xl border-2 border-line bg-surface shadow-soft";
+export const cardClass = "relative rounded-[26px] border border-card-line bg-surface";
 
 export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cx(cardClass, className)} {...rest} />;
@@ -71,11 +69,11 @@ export function Container({ className, ...rest }: HTMLAttributes<HTMLDivElement>
 
 /* ---------- form ---------- */
 
-export function inputClass({ large = false, withIcon = false, className = "" } = {}) {
+export function inputClass({ large = false, className = "" } = {}) {
   return cx(
-    "w-full rounded-2xl border-2 border-line bg-surface-2 text-ink transition placeholder:text-muted/75 hover:border-line-strong focus:border-orange focus:bg-surface focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--c-orange)_28%,transparent)] focus:outline-none aria-invalid:border-danger",
-    large ? "min-h-[60px] text-[1.05rem]" : "min-h-14 text-base",
-    withIcon ? "pr-4 pl-12" : "px-4",
+    // darker than the card it sits on, so it reads as a field without a heavy border
+    "w-full rounded-[14px] border-2 border-transparent bg-bg px-4 text-ink transition-colors placeholder:text-ink-soft focus:border-orange focus:outline-none aria-invalid:border-danger",
+    large ? "min-h-16 text-lg" : "min-h-[52px] text-base",
     className,
   );
 }
@@ -104,7 +102,7 @@ export function Skeleton({ className }: { className?: string }) {
 
 /** Classes for a native <dialog> (incl. its backdrop). */
 export const dialogClass =
-  "m-auto rounded-4xl border-2 border-line bg-surface p-0 text-ink shadow-2xl open:animate-pop-in backdrop:bg-[rgb(42_22_11/0.45)] backdrop:backdrop-blur-[3px]";
+  "m-auto rounded-[26px] border border-line bg-surface p-0 text-ink open:animate-pop-in backdrop:bg-[rgb(20_12_7/0.7)]";
 
 const QR_CORNERS = [
   "top-0 left-0 rounded-tl-2xl border-t-[3px] border-l-[3px]",
