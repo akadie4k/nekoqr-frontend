@@ -288,10 +288,8 @@ export function LinksList() {
                 <QrTile className="max-w-[260px]">
                   <QrCode shortCode={qrLink.shortCode} className="h-auto w-full rounded-lg" />
                 </QrTile>
-                <div className="flex flex-wrap justify-center gap-2.5">
-                  <CopyButton text={qrLink.shortUrl} label="คัดลอกลิงก์" />
-                  <DownloadQrButton shortCode={qrLink.shortCode} filename={`nekoqr-${qrLink.shortCode}`} />
-                </div>
+                <CopyButton text={qrLink.shortUrl} label="คัดลอกลิงก์" />
+                <DownloadQrButton shortCode={qrLink.shortCode} filename={`nekoqr-${qrLink.shortCode}`} />
                 <ShareButtons url={qrLink.shortUrl} />
               </>
             ) : (

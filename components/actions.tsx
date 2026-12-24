@@ -53,7 +53,7 @@ export function CopyButton({ text, variant = "ghost", label = "คัดลอ�
     return (
       <button
         type="button"
-        className={btn("ghost", { size: "icon", done: copied })}
+        className={btn("quiet", { size: "icon", done: copied })}
         onClick={onCopy}
         aria-label={copied ? "คัดลอกแล้ว" : `${label} ${text}`}
         title={copied ? "คัดลอกแล้ว" : label}
@@ -125,14 +125,14 @@ export function DownloadQrButton({ shortCode, filename }: { shortCode: string; f
 
   const errId = `${ids}-err`;
   const fieldClass =
-    "min-h-11 rounded-2xl border-2 border-line bg-surface-2 px-3 text-[0.95rem] text-ink focus:border-orange focus:outline-none aria-invalid:border-danger";
+    "min-h-12 rounded-[14px] border-2 border-transparent bg-bg px-3 text-[0.95rem] text-ink focus:border-orange focus:outline-none aria-invalid:border-danger";
 
   return (
-    <div className="grid w-full max-w-[280px] justify-items-center gap-2">
-      <div className="flex w-full flex-wrap items-center justify-center gap-2">
-        <label className="sr-only" htmlFor={`${ids}-size`}>
-          ขนาด QR code
-        </label>
+    <div className="grid w-full gap-2.5">
+      <label className="-mb-1 text-sm text-ink-soft" htmlFor={`${ids}-size`}>
+        ขนาดไฟล์
+      </label>
+      <div className="flex w-full flex-wrap items-center gap-2">
         <select
           id={`${ids}-size`}
           className={cx(fieldClass, "min-w-0 flex-1 cursor-pointer")}
@@ -186,6 +186,9 @@ export function DownloadQrButton({ shortCode, filename }: { shortCode: string; f
   );
 }
 
+const SHARE_PILL =
+  "inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line bg-raised pr-4 pl-3 text-[0.95rem] font-medium text-ink no-underline transition-colors hover:border-line-strong";
+
 /** LINE / Facebook / X share links + the native share sheet on phones. */
 export function ShareButtons({ url, text = "ลิงก์จาก NekoQR" }: { url: string; text?: string }) {
   const u = encodeURIComponent(url);
@@ -195,19 +198,19 @@ export function ShareButtons({ url, text = "ลิงก์จาก NekoQR" }: 
       name: "LINE",
       href: `https://social-plugins.line.me/lineit/share?url=${u}`,
       Icon: LineIcon,
-      cls: "hover:border-[#06C755] hover:text-[#06C755]",
+      iconCls: "text-[#06C755]",
     },
     {
       name: "Facebook",
       href: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
       Icon: FacebookIcon,
-      cls: "hover:border-[#1877F2] hover:text-[#1877F2]",
+      iconCls: "text-[#1877F2]",
     },
     {
       name: "X",
       href: `https://x.com/intent/post?url=${u}&text=${t}`,
       Icon: XBrandIcon,
-      cls: "hover:border-ink",
+      iconCls: "",
     },
   ];
 
@@ -221,28 +224,26 @@ export function ShareButtons({ url, text = "ลิงก์จาก NekoQR" }: 
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-sm text-muted">แชร์ไปที่</span>
-      {targets.map(({ name, href, Icon, cls }) => (
+      {targets.map(({ name, href, Icon, iconCls }) => (
         <a
           key={name}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className={btn("ghost", { size: "icon", className: cls })}
+          className={SHARE_PILL}
           aria-label={`แชร์ไป ${name}`}
-          title={name}
         >
-          <Icon size={18} />
+          <Icon size={20} className={iconCls} />
+          {name}
         </a>
       ))}
       <button
         type="button"
-        className={btn("ghost", { size: "icon", className: "sm:hidden" })}
+        className={cx(SHARE_PILL, "cursor-pointer sm:hidden")}
         onClick={nativeShare}
-        aria-label="แชร์ด้วยแอปอื่น"
-        title="แชร์"
       >
         <ShareIcon size={18} />
+        แอปอื่น
       </button>
     </div>
   );
