@@ -137,10 +137,3 @@ export function InfoRow({ label, children, center }: { label: string; children: 
     </div>
   );
 }
-
-/** The orange box that holds the short URL + copy button. */
-export const shortBoxClass =
-  "grid gap-3 rounded-3xl border-2 border-orange/55 bg-orange-tint p-3.5 min-[520px]:grid-cols-[1fr_auto] min-[520px]:items-center min-[520px]:py-2.5 min-[520px]:pr-2.5 min-[520px]:pl-[18px]";
-
-export const shortUrlClass =
-  "min-w-0 font-mono text-[clamp(1.05rem,3.6vw,1.3rem)] leading-snug font-semibold break-all no-underline hover:underline hover:underline-offset-4";

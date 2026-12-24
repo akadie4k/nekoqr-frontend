@@ -5,13 +5,13 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ApiError, errorMessage, getLink, type LinkResponse } from "@/lib/api";
 import { useSession } from "@/lib/auth";
 import { formatDateTime, formatNumber, linkStatus, prettyUrl } from "@/lib/format";
-import { CopyButton, DownloadQrButton, ShareButtons } from "./actions";
+import { CopyButton, ShareButtons } from "./actions";
 import { CatFace } from "./Cat";
 import { DeactivateButton } from "./DeactivateButton";
-import { ClickIcon, ClockIcon, ExternalIcon, RefreshIcon, SparkleIcon } from "./icons";
-import { QrCode, QrUnavailable } from "./QrCode";
+import { RefreshIcon } from "./icons";
+import { QrCard } from "./QrCard";
 import { StatusText } from "./StatusText";
-import { btn, cardClass, cx, shortBoxClass, shortUrlClass, Skeleton, QrTile } from "./ui";
+import { btn, cardClass, cx, InfoRow, Skeleton } from "./ui";
 
 type State =
   | { key: string; at: number; link: LinkResponse }
@@ -23,7 +23,7 @@ function StateCard({ title, body, alert, children }: { title: string; body: Reac
   return (
     <div role={alert ? "alert" : undefined} className={cx(cardClass, "mt-2 grid justify-items-center gap-2.5 px-5 pt-10 pb-11 text-center")}>
       <CatFace mood="sad" className="mb-1.5 w-[150px]" />
-      <h1 className="text-[1.45rem] font-bold">{title}</h1>
+      <h1 className="text-[1.45rem] leading-normal font-semibold">{title}</h1>
       <p className="max-w-[420px] text-ink-soft">{body}</p>
       <div className="mt-3 flex flex-wrap justify-center gap-2.5">{children}</div>
     </div>
@@ -72,7 +72,6 @@ export function LinkDetail({ shortCode }: { shortCode: string }) {
           ดูลิงก์ทั้งหมด
         </Link>
         <Link href="/" className={btn("primary")}>
-          <SparkleIcon size={16} />
           ย่อลิงก์ใหม่
         </Link>
       </StateCard>
@@ -81,7 +80,7 @@ export function LinkDetail({ shortCode }: { shortCode: string }) {
 
   if ("needLogin" in state) {
     return (
-      <StateCard title="กรุณาเข้าสู่ระบบ" body="ต้องเข้าสู่ระบบก่อนจึงจะดูสถิติลิงก์ของคุณได้">
+      <StateCard title="กรุณาเข้าสู่ระบบ" body="ต้องเข้าสู่ระบบก่อนจึงจะดูรายละเอียดลิงก์ของคุณได้">
         <Link href="/login" className={btn("primary")}>
           เข้าสู่ระบบ
         </Link>
@@ -105,115 +104,76 @@ export function LinkDetail({ shortCode }: { shortCode: string }) {
   const status = linkStatus(link, at);
 
   return (
-    <div className="mt-2 grid gap-5 lg:grid-cols-[320px_1fr] lg:items-start">
-      <section className={cx(cardClass, "grid justify-items-center gap-3.5 p-[22px]")} aria-label="QR code">
-        {status === "active" ? (
-          <>
-            <QrTile className="max-w-[276px]">
-              <QrCode shortCode={link.shortCode} className="h-auto w-full rounded-lg" />
-            </QrTile>
-            <p className="text-center text-sm text-muted">สแกนแล้วพาไปที่ลิงก์ต้นทางทันที</p>
-            <DownloadQrButton shortCode={link.shortCode} filename={`nekoqr-${link.shortCode}`} />
-          </>
-        ) : (
-          <QrUnavailable status={status} expiresAt={link.expiresAt} />
-        )}
-      </section>
-
-      <section className={cx(cardClass, "p-[22px] transition-opacity sm:p-7", refreshing && "opacity-60")}>
-        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
-          <h1 className="font-mono text-[clamp(1.5rem,4.5vw,2rem)] font-bold break-all">{link.shortCode}</h1>
-          <StatusText status={status} />
-        </div>
-
-        <div className={cx(shortBoxClass, "mt-3")}>
-          <a
-            className={shortUrlClass}
-            href={link.shortUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {prettyUrl(link.shortUrl)}
-          </a>
+    <div className="mt-4 flex flex-col gap-x-20 gap-y-12 lg:flex-row lg:items-start xl:gap-x-24">
+      <section className={cx("min-w-0 flex-1 transition-opacity", refreshing && "opacity-60")} aria-label="รายละเอียดลิงก์">
+        <StatusText status={status} />
+        <h1 className="mt-1 font-mono! text-[clamp(1.6rem,3.9vw,3rem)] leading-tight font-medium tracking-[-0.03em] break-all">
+          {prettyUrl(link.shortUrl)}
+        </h1>
+        <div className="mt-6 flex flex-wrap gap-2.5">
           <CopyButton text={link.shortUrl} variant="primary" label="คัดลอกลิงก์" />
+          <a className={btn("ghost")} href={link.shortUrl} target="_blank" rel="noopener noreferrer">
+            เปิดลิงก์
+          </a>
         </div>
 
-        <dl className="mt-[22px] grid grid-cols-2 gap-3 xl:grid-cols-3">
-          <Stat className="col-span-2 xl:col-span-1" label="คลิกทั้งหมด" icon={<ClickIcon size={13} />}>
-            <span className="font-display text-3xl leading-tight tabular-nums">{formatNumber(link.clickCount)}</span>
-          </Stat>
-          <Stat label="สร้างเมื่อ">{formatDateTime(link.createdAt)}</Stat>
-          <Stat label="หมดอายุ" icon={<ClockIcon size={13} />}>
-            {link.expiresAt ? formatDateTime(link.expiresAt) : "ไม่หมดอายุ"}
-          </Stat>
-        </dl>
+        <div className={cx(cardClass, "mt-9 flex flex-wrap items-center justify-between gap-4 px-7 py-6 sm:px-8")}>
+          <p className="flex items-baseline gap-3.5">
+            <span className="font-display text-[clamp(3rem,6vw,4.5rem)] leading-none font-semibold tabular-nums">
+              {formatNumber(link.clickCount)}
+            </span>
+            <span className="text-lg text-ink-soft">คลิกทั้งหมด</span>
+          </p>
+          <button type="button" className={btn("ghost")} onClick={reload} disabled={refreshing}>
+            {refreshing ? "กำลังอัปเดต…" : "อัปเดตยอดคลิก"}
+          </button>
+        </div>
 
-        <dl className="mt-[18px] grid gap-0.5 min-[520px]:grid-cols-[110px_1fr] min-[520px]:gap-3">
-          <dt className="text-sm text-muted">ลิงก์ต้นทาง</dt>
-          <dd className="m-0 min-w-0">
+        <dl className="mt-5">
+          <InfoRow label="ลิงก์ต้นทาง">
             <a
-              className="break-all text-ink underline-offset-3"
+              className="break-all text-ink underline-offset-4"
               href={link.originalUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
               {link.originalUrl}
-              <ExternalIcon size={12} className="ml-1.5 inline-block align-[-1px]" />
             </a>
-          </dd>
+          </InfoRow>
+          <InfoRow label="สร้างเมื่อ">{formatDateTime(link.createdAt)}</InfoRow>
+          <InfoRow label="หมดอายุ">{link.expiresAt ? formatDateTime(link.expiresAt) : "ไม่หมดอายุ"}</InfoRow>
+          <InfoRow label="แชร์ไปที่" center>
+            <ShareButtons url={link.shortUrl} />
+          </InfoRow>
         </dl>
 
-        <div className="mt-5">
-          <ShareButtons url={link.shortUrl} />
-        </div>
-
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <button type="button" className={btn("ghost")} onClick={reload} disabled={refreshing}>
-            <RefreshIcon size={16} spin={refreshing} />
-            อัปเดตยอดคลิก
-          </button>
-          {link.isActive && (
+        {link.isActive && (
+          <div className="mt-5">
             <DeactivateButton shortCode={link.shortCode} shortUrl={link.shortUrl} onDone={reload} />
-          )}
-        </div>
+          </div>
+        )}
       </section>
-    </div>
-  );
-}
 
-function Stat({
-  label,
-  icon,
-  className = "",
-  children,
-}: {
-  label: string;
-  icon?: ReactNode;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className={`min-w-0 rounded-2xl border-[1.5px] border-line bg-surface-2 px-4 py-3.5 ${className}`}>
-      <dt className="flex items-center gap-1.5 text-sm text-muted">
-        {icon}
-        {label}
-      </dt>
-      <dd className="m-0 mt-1 font-semibold break-words">{children}</dd>
+      <QrCard
+        shortCode={link.shortCode}
+        status={status}
+        expiresAt={link.expiresAt}
+        className="mx-auto shrink-0 lg:w-[300px]"
+      />
     </div>
   );
 }
 
 export function LinkDetailSkeleton() {
   return (
-    <div className="mt-2 grid gap-5 lg:grid-cols-[320px_1fr]" aria-busy="true" aria-label="กำลังโหลด">
-      <div className={cx(cardClass, "grid justify-items-center p-[22px]")}>
-        <Skeleton className="aspect-square w-[min(100%,252px)] rounded-3xl" />
+    <div className="mt-4 flex flex-col gap-x-20 gap-y-12 lg:flex-row lg:items-start xl:gap-x-24" aria-busy="true" aria-label="กำลังโหลด">
+      <div className="grid min-w-0 flex-1 gap-6">
+        <Skeleton className="h-14 w-[70%]" />
+        <Skeleton className="h-12 w-[45%]" />
+        <Skeleton className="h-[120px] rounded-[26px]" />
+        <Skeleton className="h-[180px]" />
       </div>
-      <div className={cx(cardClass, "grid gap-[18px] p-[22px]")}>
-        <Skeleton className="h-8 w-[45%]" />
-        <Skeleton className="h-16" />
-        <Skeleton className="h-[120px]" />
-      </div>
+      <Skeleton className="mx-auto h-[420px] w-full max-w-[330px] shrink-0 rounded-[26px] lg:w-[300px]" />
     </div>
   );
 }

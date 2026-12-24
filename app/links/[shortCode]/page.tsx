@@ -6,7 +6,7 @@ import { LinkDetail, LinkDetailSkeleton } from "@/components/LinkDetail";
 import { containerClass } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "สถิติลิงก์",
+  title: "รายละเอียดลิงก์",
 };
 
 export default function LinkDetailPage({ params }: PageProps<"/links/[shortCode]">) {
@@ -14,10 +14,10 @@ export default function LinkDetailPage({ params }: PageProps<"/links/[shortCode]
     <div className={containerClass}>
       <Link
         href="/links"
-        className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink-soft no-underline hover:text-ink"
+        className="mt-6 inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-medium text-ink-soft no-underline hover:text-ink"
       >
         <ArrowLeft size={14} />
-        กลับไปลิงก์ของฉัน
+        ลิงก์ของฉัน
       </Link>
       <Suspense fallback={<LinkDetailSkeleton />}>
         {params.then(({ shortCode }) => (
