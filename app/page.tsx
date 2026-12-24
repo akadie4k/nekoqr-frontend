@@ -1,32 +1,25 @@
-import { PawIcon } from "@/components/icons";
 import { ShortenPanel } from "@/components/ShortenPanel";
 import { Container } from "@/components/ui";
 
 export default function Home() {
   return (
-    <section className="pt-10 pb-6 lg:pt-16 lg:pb-10">
+    <section className="pt-10 lg:pt-[72px]">
       <Container>
-        <div className="mx-auto max-w-[760px] text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold text-orange-text shadow-sm">
-            <PawIcon size={14} />
-            ย่อลิงก์ + QR code ในคลิกเดียว
-          </p>
-          <h1 className="mt-[18px] text-[clamp(2rem,6.2vw,3.6rem)] leading-tight font-bold">
-            ลิงก์ยาวเกินไป? ให้
-
-            <div className="py-4">    
-              <span className="relative isolate whitespace-nowrap text-orange-text after:absolute after:inset-x-[-2%] after:bottom-[0.08em] after:-z-10 after:h-[0.3em] after:rounded-full after:bg-orange-tint after:content-['']">
-              น้องแมวส้ม
-              </span>
-            ย่อให้สั้นกุ๊กกิ๊ก
-            </div>
-        
-          </h1>
-          <p className="mx-auto mt-4 max-w-[560px] text-[clamp(1rem,2.4vw,1.15rem)] text-ink-soft">
-            วางลิงก์แล้วรับลิงก์สั้นพร้อม QR code ลายแมวไปแชร์ได้ทันที แถมดูยอดคลิกย้อนหลังได้ทุกลิงก์
-          </p>
-        </div>
-        <ShortenPanel />
+        <ShortenPanel
+          intro={
+            <>
+              {/* Thai stacks vowels and tone marks above the letters, so two-line headings need a tall line height */}
+              <h1 className="text-[clamp(2.1rem,5.2vw,3.9rem)] leading-[1.75] font-semibold tracking-[-0.01em]">
+                ให้น้องแมวส้ม
+                <br />
+                ย่อลิงก์ให้สั้น
+              </h1>
+              <p className="mt-4 max-w-[520px] text-lg leading-[1.75] text-ink-soft">
+                วางลิงก์แล้วรับลิงก์สั้นพร้อม QR code ไปแชร์ได้ทันที แถมดูยอดคลิกย้อนหลังได้
+              </p>
+            </>
+          }
+        />
       </Container>
     </section>
   );

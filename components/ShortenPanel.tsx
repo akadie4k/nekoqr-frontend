@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { preload } from "react-dom";
 import { ApiError, createLink, errorMessage, type LinkResponse } from "@/lib/api";
 import {
@@ -20,9 +21,7 @@ import {
   ChartIcon,
   ChevronDown,
   ExternalIcon,
-  LinkIcon,
   PlusIcon,
-  SparkleIcon,
 } from "./icons";
 import { QrCode } from "./QrCode";
 import { btn, cardClass, cx, inputClass, shortBoxClass, shortUrlClass, QrTile } from "./ui";
@@ -67,7 +66,8 @@ function FieldError({ id, children }: { id: string; children: string }) {
   );
 }
 
-export function ShortenPanel() {
+/** `intro` is the page heading; it makes room for the result once a link is created. */
+export function ShortenPanel({ intro }: { intro: ReactNode }) {
   // warm the browser cache so the cat can switch moods without a flash
   CAT_MOODS.forEach((m) => preload(catSrc(m), { as: "image" }));
 
@@ -176,17 +176,20 @@ export function ShortenPanel() {
   const expiryErrId = `${ids}-exp-err`;
 
   return (
-    <div className="relative mx-auto mt-24 max-w-[880px] sm:mt-28">
-      <div className="pointer-events-none absolute right-7 bottom-[calc(100%-28px)] z-10 w-32 sm:right-12 sm:w-[150px]">
-        <CatFace
-          mood={mood}
-          paws
-          className={`transition-transform duration-400 ease-spring ${mood === "curious" ? "-translate-y-1.5 -rotate-3" : ""}`}
-        />
-      </div>
+    <>
+      {!result && intro}
+      <div className="relative mt-[132px] md:mt-[84px]">
+        {!result && <ResultPreview />}
+        <div className="pointer-events-none absolute right-6 bottom-[calc(100%-22px)] z-20 w-[clamp(132px,15vw,188px)] md:right-[196px]">
+          <CatFace
+            mood={mood}
+            paws
+            className={`transition-transform duration-400 ease-spring ${mood === "curious" ? "-translate-y-1.5 -rotate-3" : ""}`}
+          />
+        </div>
 
-      <div className={cx(cardClass, "px-[18px] pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-7")}>
         {result ? (
+          <div className={cx(cardClass, "z-10 px-[18px] pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-7")}>
           <div className="grid animate-pop-in gap-6 md:grid-cols-[1fr_230px] md:items-start">
             <div className="min-w-0">
               <h2
@@ -262,159 +265,171 @@ export function ShortenPanel() {
               <DownloadQrButton shortCode={result.shortCode} filename={`nekoqr-${result.shortCode}`} />
             </div>
           </div>
+          </div>
         ) : (
-          <form className="grid gap-[18px]" onSubmit={onSubmit} noValidate>
-            <div className="grid gap-2">
-              <label className="text-[0.95rem] font-semibold" htmlFor={`${ids}-url`}>
+          <form onSubmit={onSubmit} noValidate>
+            <div className={cx(cardClass, "z-10 p-3.5")}>
+              <label className="sr-only" htmlFor={`${ids}-url`}>
                 ลิงก์ที่อยากย่อ
               </label>
-              <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-start">
-                <div className="grid gap-2">
-                <div className="relative flex items-center">
-                  <LinkIcon size={18} className="pointer-events-none absolute left-4 text-muted" />
-                  <input
-                    ref={urlRef}
-                    id={`${ids}-url`}
-                    className={inputClass({ large: true, className: "pl-12" })}
-                    type="url"
-                    inputMode="url"
-                    autoComplete="url"
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    maxLength={2048}
-                    placeholder="https://ลิงก์ยาวๆ-ของคุณ.com/…"
-                    value={url}
-                    onChange={(e) => {
-                      setUrl(e.target.value);
-                      if (errors.url) setErrors((p) => ({ ...p, url: undefined }));
-                    }}
-                    onBlur={() => {
-                      if (url.trim() && !normalizeUrl(url)) setErrors((p) => ({ ...p, url: BAD_URL }));
-                    }}
-                    aria-invalid={errors.url ? true : undefined}
-                    aria-describedby={errors.url ? urlErrId : undefined}
-                  />
-                </div>
-                {errors.url && <FieldError id={urlErrId}>{errors.url}</FieldError>}
-                </div>
-                <button type="submit" className={btn("primary", { size: "lg" })} disabled={submitting}>
-                  {submitting ? (
-                    <>
-                      <span
-                        className="size-[18px] animate-spin rounded-full border-[2.5px] border-current border-r-transparent"
-                        aria-hidden="true"
-                      />
-                      กำลังย่อ…
-                    </>
-                  ) : (
-                    <>
-                      <SparkleIcon size={18} />
-                      ย่อเลย!
-                    </>
-                  )}
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <input
+                  ref={urlRef}
+                  id={`${ids}-url`}
+                  className={inputClass({ large: true, className: "min-w-0 flex-1" })}
+                  type="url"
+                  inputMode="url"
+                  autoComplete="url"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  maxLength={2048}
+                  placeholder="วางลิงก์ยาวๆ ที่นี่"
+                  value={url}
+                  onChange={(e) => {
+                    setUrl(e.target.value);
+                    if (errors.url) setErrors((p) => ({ ...p, url: undefined }));
+                  }}
+                  onBlur={() => {
+                    if (url.trim() && !normalizeUrl(url)) setErrors((p) => ({ ...p, url: BAD_URL }));
+                  }}
+                  aria-invalid={errors.url ? true : undefined}
+                  aria-describedby={errors.url ? urlErrId : undefined}
+                />
+                <button type="submit" className={btn("primary", { size: "lg", className: "sm:min-w-[150px]" })} disabled={submitting}>
+                  {submitting ? "กำลังย่อ…" : "ย่อเลย!"}
                 </button>
               </div>
+
+              {errors.url && (
+                <div className="px-3 pt-3 pb-1">
+                  <FieldError id={urlErrId}>{errors.url}</FieldError>
+                </div>
+              )}
+              {serverError && (
+                <div role="alert" className="mt-3 flex items-start gap-2.5 rounded-[14px] bg-danger-soft px-4 py-3.5 font-medium text-danger">
+                  <AlertIcon size={16} className="mt-1 shrink-0" />
+                  <span>{serverError}</span>
+                </div>
+              )}
+
+              {showMore && (
+                <div
+                  id={`${ids}-more`}
+                  className="mx-2 mt-3.5 mb-2 grid animate-pop-in gap-x-12 gap-y-6 border-t border-line pt-6 md:grid-cols-2"
+                >
+                  <div className="grid content-start gap-2">
+                    <label className="font-medium" htmlFor={`${ids}-alias`}>
+                      ชื่อลิงก์ <span className="font-normal text-ink-soft">(ไม่บังคับ)</span>
+                    </label>
+                    {/* only rendered after a click, so window is always available */}
+                    <div
+                      className={cx(
+                        "flex items-center rounded-[14px] border-2 bg-bg px-4 font-mono focus-within:border-orange",
+                        errors.alias ? "border-danger" : "border-transparent",
+                      )}
+                    >
+                      <span className="max-w-[55%] truncate text-ink-soft" aria-hidden="true">
+                        {window.location.host}/
+                      </span>
+                      <input
+                        ref={aliasRef}
+                        id={`${ids}-alias`}
+                        className="h-12 min-w-0 flex-1 bg-transparent font-mono text-ink placeholder:text-ink-soft focus:outline-none"
+                        type="text"
+                        autoComplete="off"
+                        autoCapitalize="off"
+                        spellCheck={false}
+                        maxLength={ALIAS_MAX}
+                        placeholder="my-cat"
+                        value={alias}
+                        onChange={(e) => {
+                          setAlias(e.target.value);
+                          if (errors.alias) setErrors((p) => ({ ...p, alias: undefined }));
+                        }}
+                        aria-invalid={errors.alias ? true : undefined}
+                        aria-describedby={errors.alias ? `${aliasErrId} ${aliasHintId}` : aliasHintId}
+                      />
+                    </div>
+                    {errors.alias && <FieldError id={aliasErrId}>{errors.alias}</FieldError>}
+                    <p id={aliasHintId} className="text-sm text-ink-soft">
+                      ใช้ได้เฉพาะ a–z, A–Z, 0–9, - และ _ ยาว 3–16 ตัวอักษร หากไม่ระบุ ระบบจะสร้างให้อัตโนมัติ
+                    </p>
+                  </div>
+
+                  <fieldset className="m-0 grid min-w-0 content-start gap-2 border-0 p-0">
+                    <legend className="mb-2 p-0 font-medium">หมดอายุเมื่อไหร่</legend>
+                    <div className="flex flex-wrap gap-1.5">
+                      {EXPIRY_OPTIONS.map((o) => (
+                        <label key={o.value} className="relative">
+                          <input
+                            type="radio"
+                            className="peer absolute inset-0 m-0 cursor-pointer opacity-0"
+                            name={`${ids}-expiry`}
+                            value={o.value}
+                            checked={expiry === o.value}
+                            onChange={() => {
+                              setExpiry(o.value);
+                              if (errors.expiry) setErrors((p) => ({ ...p, expiry: undefined }));
+                            }}
+                          />
+                          <span className="inline-flex min-h-11 items-center rounded-full px-4 text-[0.95rem] font-medium text-ink-soft transition-colors peer-checked:bg-orange-tint peer-checked:text-ink peer-hover:text-ink peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus">
+                            {o.label}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                    {expiry === "custom" && (
+                      <>
+                        <label className="sr-only" htmlFor={`${ids}-custom`}>
+                          วันและเวลาหมดอายุ
+                        </label>
+                        <input
+                          ref={customRef}
+                          id={`${ids}-custom`}
+                          className={inputClass({ className: "mt-1" })}
+                          type="datetime-local"
+                          value={customExpiry}
+                          onChange={(e) => {
+                            setCustomExpiry(e.target.value);
+                            if (errors.expiry) setErrors((p) => ({ ...p, expiry: undefined }));
+                          }}
+                          aria-invalid={errors.expiry ? true : undefined}
+                          aria-describedby={errors.expiry ? expiryErrId : undefined}
+                        />
+                      </>
+                    )}
+                    {errors.expiry && <FieldError id={expiryErrId}>{errors.expiry}</FieldError>}
+                  </fieldset>
+                </div>
+              )}
             </div>
 
             <button
               type="button"
-              className="group inline-flex min-h-11 cursor-pointer items-center gap-1.5 justify-self-start px-1 font-semibold text-orange-text"
+              className="group mt-3 ml-3.5 inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 text-[0.95rem] font-medium text-orange-text"
               aria-expanded={showMore}
               aria-controls={`${ids}-more`}
               onClick={() => setShowMore((v) => !v)}
             >
-              ตั้งชื่อเอง &amp; วันหมดอายุ
-              <ChevronDown size={14} className="transition-transform duration-200 group-aria-expanded:rotate-180" />
+              {showMore ? "ซ่อนตัวเลือก" : "ตั้งชื่อเอง & วันหมดอายุ"}
+              <ChevronDown size={12} className="transition-transform duration-200 group-aria-expanded:rotate-180" />
             </button>
-
-            {showMore && (
-              <div
-                id={`${ids}-more`}
-                className="grid animate-pop-in gap-[18px] rounded-3xl border-[1.5px] border-dashed border-line-strong bg-surface-2 p-[18px] sm:grid-cols-2"
-              >
-                <div className="grid content-start gap-2">
-                  <label className="text-[0.95rem] font-semibold" htmlFor={`${ids}-alias`}>
-                    ชื่อลิงก์ <span className="ml-1 font-normal text-muted">(ไม่บังคับ)</span>
-                  </label>
-                  <input
-                    ref={aliasRef}
-                    id={`${ids}-alias`}
-                    className={inputClass({ className: "font-mono" })}
-                    type="text"
-                    autoComplete="off"
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    maxLength={ALIAS_MAX}
-                    placeholder="my-cat"
-                    value={alias}
-                    onChange={(e) => {
-                      setAlias(e.target.value);
-                      if (errors.alias) setErrors((p) => ({ ...p, alias: undefined }));
-                    }}
-                    aria-invalid={errors.alias ? true : undefined}
-                    aria-describedby={errors.alias ? `${aliasErrId} ${aliasHintId}` : aliasHintId}
-                  />
-                  {errors.alias && <FieldError id={aliasErrId}>{errors.alias}</FieldError>}
-                  <p id={aliasHintId} className="text-sm text-muted">
-                    ใช้ได้เฉพาะ a–z, A–Z, 0–9, - และ _ ยาว 3–16 ตัวอักษร หากไม่ระบุ ระบบจะสร้างให้อัตโนมัติ
-                  </p>
-                </div>
-
-                <fieldset className="m-0 grid min-w-0 content-start gap-2 border-0 p-0">
-                  <legend className="mb-2 p-0 text-[0.95rem] font-semibold">หมดอายุเมื่อไหร่</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {EXPIRY_OPTIONS.map((o) => (
-                      <label key={o.value} className="relative">
-                        <input
-                          type="radio"
-                          className="peer absolute inset-0 m-0 cursor-pointer opacity-0"
-                          name={`${ids}-expiry`}
-                          value={o.value}
-                          checked={expiry === o.value}
-                          onChange={() => {
-                            setExpiry(o.value);
-                            if (errors.expiry) setErrors((p) => ({ ...p, expiry: undefined }));
-                          }}
-                        />
-                        <span className="inline-flex min-h-10 items-center rounded-full border-2 border-line bg-surface px-3.5 text-[0.92rem] font-medium transition-colors peer-checked:border-orange peer-checked:bg-orange-tint peer-checked:font-semibold peer-hover:border-line-strong peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus">
-                          {o.label}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                  {expiry === "custom" && (
-                    <>
-                      <label className="sr-only" htmlFor={`${ids}-custom`}>
-                        วันและเวลาหมดอายุ
-                      </label>
-                      <input
-                        ref={customRef}
-                        id={`${ids}-custom`}
-                        className={inputClass({ className: "mt-1" })}
-                        type="datetime-local"
-                        value={customExpiry}
-                        onChange={(e) => {
-                          setCustomExpiry(e.target.value);
-                          if (errors.expiry) setErrors((p) => ({ ...p, expiry: undefined }));
-                        }}
-                        aria-invalid={errors.expiry ? true : undefined}
-                        aria-describedby={errors.expiry ? expiryErrId : undefined}
-                      />
-                    </>
-                  )}
-                  {errors.expiry && <FieldError id={expiryErrId}>{errors.expiry}</FieldError>}
-                </fieldset>
-              </div>
-            )}
-
-            {serverError && (
-              <div role="alert" className="flex items-start gap-2.5 rounded-2xl bg-danger-soft px-4 py-3.5 font-medium text-danger">
-                <AlertIcon size={16} className="mt-1 shrink-0" />
-                <span>{serverError}</span>
-              </div>
-            )}
           </form>
         )}
+      </div>
+    </>
+  );
+}
+
+/** Decorative "what you get" stack behind the panel: a tilted QR card and a short link. */
+function ResultPreview() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none max-md:hidden">
+      <div className="absolute right-7 bottom-[calc(100%-52px)] w-[232px] rotate-8 rounded-[22px] border border-card-line bg-white p-5">
+        <Image src="/qr-preview.svg" alt="" width={192} height={192} className="block h-auto w-full" />
+      </div>
+      <div className="absolute right-[172px] bottom-[calc(100%+158px)] z-10 -rotate-4 rounded-full border border-card-line bg-raised px-5 font-mono leading-12 whitespace-nowrap text-orange-text">
+        nekoqr.com/my-cat
       </div>
     </div>
   );
