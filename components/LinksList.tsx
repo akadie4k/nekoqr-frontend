@@ -10,20 +10,14 @@ import { CatFace } from "./Cat";
 import { DeactivateButton } from "./DeactivateButton";
 import {
   AlertIcon,
-  ChartIcon,
   ChevronLeft,
   ChevronRight,
-  ClickIcon,
-  ClockIcon,
-  InfoIcon,
-  PlusIcon,
   QrIcon,
   RefreshIcon,
-  SparkleIcon,
   XIcon,
 } from "./icons";
 import { QrCode, QrUnavailable } from "./QrCode";
-import { StatusPill } from "./StatusPill";
+import { StatusText } from "./StatusText";
 import { btn, cardClass, containerClass, cx, dialogClass, Skeleton, QrTile } from "./ui";
 
 const PAGE_SIZE = 10;
@@ -36,7 +30,7 @@ const SHOW_TEST_NOTICE = true;
 
 // one column template shared by the desktop header and rows
 const COLS =
-  "lg:grid-cols-[minmax(120px,0.9fr)_minmax(0,2fr)_76px_104px_150px_196px] lg:items-center lg:gap-4";
+  "lg:grid-cols-[minmax(0,1fr)_64px_92px_156px_262px] lg:items-center lg:gap-4";
 
 interface Loaded {
   key: string;
@@ -120,9 +114,9 @@ export function LinksList() {
 
   return (
     <div className={containerClass}>
-      <div ref={topRef} className="flex flex-wrap items-end justify-between gap-4 pt-9 pb-5">
+      <div ref={topRef} className="flex flex-wrap items-end justify-between gap-4 pt-10 pb-7 lg:pt-14">
         <div>
-          <h1 className="text-[clamp(1.7rem,5vw,2.4rem)] font-bold">ลิงก์ของฉัน</h1>
+          <h1 className="text-[clamp(2rem,4vw,2.9rem)] leading-normal font-semibold">ลิงก์ของฉัน</h1>
           <p className="mt-1 text-ink-soft" aria-live="polite">
             {data
               ? `ทั้งหมด ${formatNumber(data.totalElements)} ลิงก์`
@@ -137,27 +131,19 @@ export function LinksList() {
             รีเฟรช
           </button>
           <Link href="/" className={btn("primary")}>
-            <PlusIcon size={16} />
             ย่อลิงก์ใหม่
           </Link>
         </div>
       </div>
 
       {SHOW_TEST_NOTICE && (
-        <div
-          role="note"
-          className="mb-4 flex items-start gap-3 rounded-3xl border-2 border-dashed border-orange/60 bg-orange-tint px-[18px] py-3.5 text-ink"
-        >
-          <InfoIcon size={18} className="mt-1 shrink-0 text-orange-text" />
-          <p>
-            <span className="font-semibold">อยู่ในช่วงทดสอบระบบ</span> หน้านี้จึงแสดงลิงก์ทั้งหมดในระบบ
-            รวมถึงลิงก์ของผู้ใช้อื่นและลิงก์ที่สร้างโดยไม่ได้เข้าสู่ระบบ
-            เมื่อเปิดใช้งานจริงจะแสดงเฉพาะลิงก์ของบัญชีที่เข้าสู่ระบบอยู่เท่านั้น
-          </p>
-        </div>
+        <p role="note" className="mb-7 rounded-[14px] bg-surface px-5 py-3.5 text-[0.95rem] text-ink-soft">
+          <strong className="font-semibold text-ink">อยู่ในช่วงทดสอบระบบ</strong> หน้านี้จึงแสดงลิงก์ทั้งหมดในระบบ
+          เมื่อเปิดใช้งานจริงจะแสดงเฉพาะลิงก์ของบัญชีที่เข้าสู่ระบบอยู่
+        </p>
       )}
 
-      <div className={cx(cardClass, "p-2")} aria-busy={loading}>
+      <div className={cx(cardClass, "overflow-hidden")} aria-busy={loading}>
         {loaded?.needLogin ? (
           <EmptyState mood="sleepy" title="กรุณาเข้าสู่ระบบ" body="เข้าสู่ระบบเพื่อดูลิงก์ทั้งหมดที่คุณสร้างไว้ พร้อมยอดคลิกของแต่ละลิงก์">
             <Link href="/login" className={btn("primary")}>
@@ -179,22 +165,20 @@ export function LinksList() {
         ) : data.content.length === 0 ? (
           <EmptyState mood="sleepy" title="ยังไม่มีลิงก์เลย" body="เริ่มต้นสร้างลิงก์สั้นลิงก์แรกของคุณได้ที่หน้าแรก">
             <Link href="/" className={btn("primary")}>
-              <SparkleIcon size={16} />
               ย่อลิงก์แรก
             </Link>
           </EmptyState>
         ) : (
           <>
             {loaded?.error && (
-              <div role="alert" className="m-2 flex items-start gap-2.5 rounded-2xl bg-danger-soft px-4 py-3 font-medium text-danger">
+              <div role="alert" className="m-4 flex items-start gap-2.5 rounded-[14px] bg-danger-soft px-4 py-3 font-medium text-danger">
                 <AlertIcon size={16} className="mt-1 shrink-0" />
                 {loaded.error}
               </div>
             )}
 
-            <div aria-hidden="true" className={`hidden px-4 pt-2.5 pb-1.5 text-[0.82rem] font-semibold text-muted lg:grid ${COLS}`}>
-              <span>ลิงก์สั้น</span>
-              <span>ลิงก์ต้นทาง</span>
+            <div aria-hidden="true" className={`hidden border-b border-line px-8 pt-5 pb-3 text-sm text-ink-soft lg:grid ${COLS}`}>
+              <span>ลิงก์</span>
               <span>คลิก</span>
               <span>สถานะ</span>
               <span>หมดอายุ</span>
@@ -202,7 +186,7 @@ export function LinksList() {
             </div>
 
             <ul
-              className={`m-0 grid list-none gap-2 p-0 transition-opacity lg:gap-0 lg:divide-y lg:divide-dashed lg:divide-line ${loading ? "opacity-55" : ""}`}
+              className={`m-0 list-none divide-y divide-line p-0 transition-opacity ${loading ? "opacity-55" : ""}`}
             >
               {data.content.map((link) => (
                 <LinkRow key={link.shortCode} link={link} now={loaded.at} onQr={openQr} onChanged={reload} />
@@ -210,7 +194,7 @@ export function LinksList() {
             </ul>
 
             {totalPages > 1 && (
-              <nav className="flex items-center justify-between gap-3 px-2 pt-[18px] pb-2" aria-label="เปลี่ยนหน้า">
+              <nav className="flex items-center justify-between gap-3 border-t border-line px-5 py-4 lg:px-8" aria-label="เปลี่ยนหน้า">
                 <button
                   type="button"
                   className={btn("ghost")}
@@ -237,7 +221,7 @@ export function LinksList() {
                         aria-label={`หน้า ${p + 1}`}
                         onClick={() => goTo(p)}
                         disabled={loading && p !== page}
-                        className="size-11 cursor-pointer rounded-[14px] border-2 border-transparent font-semibold tabular-nums hover:border-line hover:bg-surface-2 aria-[current=page]:bg-orange aria-[current=page]:text-on-orange"
+                        className="size-11 cursor-pointer rounded-[14px] font-medium tabular-nums hover:bg-raised aria-[current=page]:bg-orange aria-[current=page]:text-on-orange"
                       >
                         {p + 1}
                       </button>
@@ -269,14 +253,14 @@ export function LinksList() {
         onClose={() => setQrLink(null)}
       >
         {qrLink && (
-          <div className="grid justify-items-center gap-3.5 p-[22px]">
+          <div className="grid justify-items-center gap-3.5 p-6">
             <div className="flex w-full items-center justify-between gap-3">
-              <h2 id="qr-dialog-title" className="truncate font-mono text-lg font-semibold">
+              <h2 id="qr-dialog-title" className="truncate font-mono! text-lg font-medium">
                 {prettyUrl(qrLink.shortUrl)}
               </h2>
               <button
                 type="button"
-                className={btn("ghost", { size: "icon" })}
+                className={btn("quiet", { size: "icon" })}
                 aria-label="ปิด"
                 onClick={() => dialogRef.current?.close()}
               >
@@ -319,30 +303,23 @@ function LinkRow({
   onChanged: () => void;
 }) {
   const status = linkStatus(link, now);
+  const detailHref = `/links/${encodeURIComponent(link.shortCode)}`;
   return (
     <li
-      className={`grid grid-cols-[1fr_auto] gap-x-3 gap-y-2.5 rounded-3xl border-[1.5px] border-line bg-surface-2 p-4 [grid-template-areas:'short_status'_'orig_orig'_'stats_stats'_'acts_acts'] lg:rounded-2xl lg:border-0 lg:bg-transparent lg:px-4 lg:py-3 lg:transition-colors lg:[grid-template-areas:none] lg:hover:bg-surface-2 ${COLS}`}
+      className={`grid grid-cols-[1fr_auto] gap-x-4 gap-y-3 px-5 py-5 transition-colors [grid-template-areas:'link_status'_'stats_stats'_'acts_acts'] lg:px-8 lg:py-4 lg:[grid-template-areas:none] lg:hover:bg-raised/45 ${COLS}`}
     >
-      <div className="min-w-0 [grid-area:short] lg:order-1 lg:[grid-area:auto]">
-        <a
-          className="block truncate font-mono font-semibold text-orange-text no-underline hover:underline hover:underline-offset-3"
-          href={link.shortUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={link.shortUrl}
+      <div className="min-w-0 [grid-area:link] lg:order-1 lg:[grid-area:auto]">
+        <Link
+          href={detailHref}
+          className={cx(
+            "block truncate font-mono text-[1.05rem] font-medium no-underline hover:underline hover:underline-offset-4",
+            status === "active" ? "text-orange-text" : "text-ink-soft",
+          )}
         >
-          <span className="opacity-55">/</span>
           {link.shortCode}
-        </a>
-      </div>
-
-      <div className="self-start [grid-area:status] lg:order-4 lg:self-center lg:[grid-area:auto]">
-        <StatusPill status={status} />
-      </div>
-
-      <div className="min-w-0 [grid-area:orig] lg:order-2 lg:[grid-area:auto]">
+        </Link>
         <a
-          className="block truncate text-[0.92rem] text-ink-soft no-underline hover:text-ink hover:underline"
+          className="block truncate text-sm text-ink-soft no-underline hover:text-ink hover:underline"
           href={link.originalUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -352,44 +329,44 @@ function LinkRow({
         </a>
       </div>
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[0.88rem] text-muted [grid-area:stats] lg:contents">
-        <span className="inline-flex items-center gap-1.5 lg:order-3">
-          <ClickIcon size={13} className="lg:hidden" />
-          <span className="font-bold text-ink tabular-nums">{formatNumber(link.clickCount)}</span>
-          <span className="lg:sr-only">คลิก</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5 lg:order-5 lg:text-[0.9rem]">
-          <ClockIcon size={13} className="lg:hidden" />
-          {link.expiresAt ? (
-            <>
-              <span className="lg:sr-only">หมดอายุ</span> {formatDateTime(link.expiresAt)}
-            </>
-          ) : (
-            "ไม่มีวันหมดอายุ"
-          )}
-        </span>
-        <span className="lg:hidden">สร้าง {formatDateTime(link.createdAt)}</span>
+      <div className="[grid-area:status] lg:order-3 lg:[grid-area:auto]">
+        <StatusText status={status} />
       </div>
 
-      <div className="flex justify-end gap-2 [grid-area:acts] lg:order-6 lg:[grid-area:auto]">
+      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[0.95rem] [grid-area:stats] lg:contents">
+        <span className="lg:order-2">
+          <span className="text-xl font-semibold tabular-nums">{formatNumber(link.clickCount)}</span>{" "}
+          <span className="text-ink-soft lg:sr-only">คลิก</span>
+        </span>
+        <span className="lg:order-4">
+          {link.expiresAt ? (
+            <>
+              <span className="text-ink-soft lg:sr-only">หมดอายุ</span> {formatDateTime(link.expiresAt)}
+            </>
+          ) : (
+            "ไม่หมดอายุ"
+          )}
+        </span>
+      </div>
+
+      <div className="flex items-center [grid-area:acts] max-lg:-mb-2 lg:order-5 lg:[grid-area:auto]">
+        <Link
+          href={detailHref}
+          className="mr-auto inline-flex min-h-11 items-center text-[0.95rem] font-medium whitespace-nowrap text-orange-text no-underline hover:underline hover:underline-offset-4 lg:mr-3.5"
+          aria-label={`ดูรายละเอียดของ ${prettyUrl(link.shortUrl)}`}
+        >
+          ดูรายละเอียด
+        </Link>
         <CopyButton text={link.shortUrl} variant="icon" label="คัดลอกลิงก์" />
         <button
           type="button"
-          className={btn("ghost", { size: "icon" })}
+          className={btn("quiet", { size: "icon" })}
           onClick={() => onQr(link)}
           aria-label={`ดู QR code ของ ${prettyUrl(link.shortUrl)}`}
           title="QR code"
         >
           <QrIcon size={16} />
         </button>
-        <Link
-          href={`/links/${encodeURIComponent(link.shortCode)}`}
-          className={btn("ghost", { size: "icon" })}
-          aria-label={`ดูสถิติของ ${prettyUrl(link.shortUrl)}`}
-          title="ดูสถิติ"
-        >
-          <ChartIcon size={16} />
-        </Link>
         {link.isActive && (
           <DeactivateButton shortCode={link.shortCode} shortUrl={link.shortUrl} variant="icon" onDone={onChanged} />
         )}
@@ -414,7 +391,7 @@ function EmptyState({
   return (
     <div role={alert ? "alert" : undefined} className="grid justify-items-center gap-2.5 px-5 pt-10 pb-11 text-center">
       <CatFace mood={mood} className="mb-1.5 w-[150px]" />
-      <h2 className="text-[1.35rem] font-bold">{title}</h2>
+      <h2 className="text-[1.35rem] leading-normal font-semibold">{title}</h2>
       <p className="max-w-[420px] text-ink-soft">{body}</p>
       <div className="mt-3 flex flex-wrap justify-center gap-2.5">{children}</div>
     </div>
@@ -423,9 +400,9 @@ function EmptyState({
 
 function SkeletonRows() {
   return (
-    <div className="grid gap-2 p-2" aria-hidden="true">
+    <div className="divide-y divide-line" aria-hidden="true">
       {Array.from({ length: 5 }, (_, i) => (
-        <div key={i} className="grid gap-2.5 p-2">
+        <div key={i} className="grid gap-2.5 px-5 py-5 lg:px-8">
           <Skeleton className="h-[18px] w-2/5" />
           <Skeleton className="h-3.5 w-[85%]" />
         </div>

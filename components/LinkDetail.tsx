@@ -10,7 +10,7 @@ import { CatFace } from "./Cat";
 import { DeactivateButton } from "./DeactivateButton";
 import { ClickIcon, ClockIcon, ExternalIcon, RefreshIcon, SparkleIcon } from "./icons";
 import { QrCode, QrUnavailable } from "./QrCode";
-import { StatusPill } from "./StatusPill";
+import { StatusText } from "./StatusText";
 import { btn, cardClass, cx, shortBoxClass, shortUrlClass, Skeleton, QrTile } from "./ui";
 
 type State =
@@ -123,7 +123,7 @@ export function LinkDetail({ shortCode }: { shortCode: string }) {
       <section className={cx(cardClass, "p-[22px] transition-opacity sm:p-7", refreshing && "opacity-60")}>
         <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
           <h1 className="font-mono text-[clamp(1.5rem,4.5vw,2rem)] font-bold break-all">{link.shortCode}</h1>
-          <StatusPill status={status} />
+          <StatusText status={status} />
         </div>
 
         <div className={cx(shortBoxClass, "mt-3")}>
