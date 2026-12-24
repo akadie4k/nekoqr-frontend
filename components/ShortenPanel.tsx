@@ -303,9 +303,9 @@ export function ShortenPanel({ intro }: { intro: ReactNode }) {
               {showMore && (
                 <div
                   id={`${ids}-more`}
-                  className="mx-2 mt-3.5 mb-2 grid animate-pop-in gap-x-12 gap-y-6 border-t border-line pt-6 md:grid-cols-2"
+                  className="mx-2 mt-3.5 mb-2 grid animate-pop-in grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-6 border-t border-line pt-6 md:grid-cols-2"
                 >
-                  <div className="grid content-start gap-2">
+                  <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-2">
                     <label className="font-medium" htmlFor={`${ids}-alias`}>
                       ชื่อลิงก์ <span className="font-normal text-ink-soft">(ไม่บังคับ)</span>
                     </label>
@@ -412,7 +412,7 @@ export function ShortenPanel({ intro }: { intro: ReactNode }) {
 /** Decorative "what you get" stack behind the panel: a tilted QR card and a short link. */
 function ResultPreview() {
   return (
-    <div aria-hidden="true" className="pointer-events-none max-md:hidden">
+    <div aria-hidden="true" className="pointer-events-none max-lg:hidden">
       <div className="absolute right-7 bottom-[calc(100%-52px)] w-[232px] rotate-8 rounded-[22px] border border-card-line bg-white p-5">
         <Image src="/qr-preview.svg" alt="" width={192} height={192} className="block h-auto w-full" />
       </div>

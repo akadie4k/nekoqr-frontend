@@ -30,7 +30,7 @@ const SHOW_TEST_NOTICE = true;
 
 // one column template shared by the desktop header and rows
 const COLS =
-  "lg:grid-cols-[minmax(0,1fr)_64px_92px_156px_262px] lg:items-center lg:gap-4";
+  "lg:grid-cols-[minmax(0,1fr)_80px_88px_156px_262px] lg:items-center lg:gap-4";
 
 interface Loaded {
   key: string;
@@ -202,7 +202,7 @@ export function LinksList() {
                   disabled={page <= 0 || loading}
                 >
                   <ChevronLeft size={14} />
-                  ก่อนหน้า
+                  <span className="max-[379px]:sr-only">ก่อนหน้า</span>
                 </button>
                 <span className="text-sm whitespace-nowrap text-muted sm:hidden">
                   หน้า {page + 1} / {totalPages}
@@ -234,7 +234,7 @@ export function LinksList() {
                   onClick={() => goTo(page + 1)}
                   disabled={page >= totalPages - 1 || loading}
                 >
-                  ถัดไป
+                  <span className="max-[379px]:sr-only">ถัดไป</span>
                   <ChevronRight size={14} />
                 </button>
               </nav>

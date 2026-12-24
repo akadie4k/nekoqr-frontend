@@ -46,7 +46,9 @@ function Account({ pathname }: { pathname: string | null }) {
         aria-label="ออกจากระบบ"
         title="ออกจากระบบ"
       >
-        <LogoutIcon size={16} className="md:hidden" />
+        <span className="md:hidden">
+          <LogoutIcon size={16} />
+        </span>
         <span className="max-md:hidden">ออกจากระบบ</span>
       </button>
     </>
